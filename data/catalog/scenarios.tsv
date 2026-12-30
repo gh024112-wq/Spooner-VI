@@ -1,0 +1,1234 @@
+# Scenarios: name, key, 'animal' when only an animal can play it
+# From ViceMenu's lists in ViceHook 0.38.0 (MIT, see THIRD-PARTY.md). Made by tools/gen_catalog.cpp: do not edit.
+@Sit
+sit armchair bored male average	0x1E0970E9
+sit armchair drink male average	0x00F53088
+sit armchair eat handheldfood sandwich male average	0x3ECE1504
+sit armchair fishing male average	0x48B57901
+sit armchair male average	0x1EDC8D07
+sit armchair recliner drink female average	0xDE9F573B
+sit armchair recliner female average	0x3F7716AD
+sit armchair smoke male average	0xF7E1DF3B
+sit armchairplastic male average	0x84BD61F5
+sit barstool atbar cellphone male average	0x900DBE8E
+sit barstool atbar drink drunk male average	0x92D987A4
+sit barstool atbar drink male average	0x016476CC
+sit barstool atbar interested left drink male average	0xAE384ECD
+sit barstool atbar interested left male average	0x4A729802
+sit barstool atbar interested right drink male average	0x65287E0A
+sit barstool atbar interested right male average	0x7140C83A
+sit barstool atbar passedout male average	0x0B423CE7
+sit barstool atbar smoke male average	0x57C84545
+sit barstool atbar waiting male average	0xE82C6C29
+sit barstool cellphone male average	0xA1E6D488
+sit barstool drink male average	0xBEA3A7FB
+sit barstool male average	0x1A751DE6
+sit barstool withback atbar cellphone male average	0x1CDC344C
+sit barstool withback atbar drink drunk female average	0xA145FEF1
+sit barstool withback atbar drink male average	0x757E6B1D
+sit barstool withback atbar eat handheldfood male average	0x81D23972
+sit barstool withback atbar interested left drink female average	0x70BFC1BB
+sit barstool withback atbar interested left male average	0xC66DB5BB
+sit barstool withback atbar interested right drink male average	0x924E8263
+sit barstool withback atbar interested right male average	0x3A9258BF
+sit barstool withback atbar passedout male average	0xF339E9D1
+sit barstool withback atbar smoke female average	0x89271C8D
+sit barstool withback atbar waiting male average	0xEB212A8A
+sit beachchair applysuntanlotion male average	0xC7225C81
+sit beachchair male average	0x3A7AD3F6
+sit bed watchtv male average	0x5932996B
+sit bench attable cellphone male average	0xA9947E59
+sit bench attable male average	0xA6268CB2
+sit bench bored male average	0xF8E3AE4C
+sit bench cellphone male average	0xB8C21A33
+sit bench checkmap male average	0x6E0D3E3D
+sit bench curls leftarm male average	0xAE721438
+sit bench curls rightarm male average	0xCE5D1B62
+sit bench drink drunk male average	0x974D2A56
+sit bench drink male average	0x9C97D974
+sit bench eat handheldfood sandwich male average	0xA57A1677
+sit bench feetup legscrossed male average	0x051AB0CF
+sit bench interested left male average	0x328D429D
+sit bench interested right male average	0x2149B141
+sit bench laptop male average	0x77B8BC60
+sit bench male average	0x4867E9C3
+sit bench male xxl	0xF78A278D
+sit bench noback cellphone male average	0xFA6446E1
+sit bench noback drink male average	0xBE8F8536
+sit bench noback male average	0x7CFBB958
+sit bench noback read book male average	0x0A143E92
+sit bench onbackrest male average	0x9A6ED19F
+sit bench smoke male average	0xEF21B7ED
+sit bleachers male average	0x59BAD196
+sit booth attable cellphone innerbooth left male average	0x36C80747
+sit booth attable cellphone innerbooth right male average	0xD7D0ADEC
+sit booth attable cellphone outerbooth left male average	0x41992C1E
+sit booth attable cellphone outerbooth right male average	0xC6EB5F66
+sit booth attable innerbooth left male average	0xD5927BBC
+sit booth attable innerbooth right male average	0xDC451547
+sit booth attable outerbooth left male average	0xFFF5890D
+sit booth attable outerbooth right male average	0xD7AD7599
+sit chair applysuntanlotion male average	0x91322A9F
+sit chair atdesk computer ifruit male average	0x03F03A9A
+sit chair attable bored male average	0x168CA99E
+sit chair attable cellphone makeup female average	0xEF965A76
+sit chair attable cellphone male average	0x15EA3162
+sit chair attable checkmap male average	0xB9E863BA
+sit chair attable crossword male average	0xCBA221F0
+sit chair attable drink drunk male average	0x81495A48
+sit chair attable drink male average	0xCECC546E
+sit chair attable drink male average (2)	0x1D47D2B5
+sit chair attable drink smoke male average	0x7ABC10C3
+sit chair attable eat handheldfood elongated male average	0x90012D10
+sit chair attable eat handheldfood sandwich male average	0x1FE6514D
+sit chair attable female average	0x3E5C6B0D
+sit chair attable female average (2)	0x0B55B37F
+sit chair attable interested forward drink male average	0x60CA0367
+sit chair attable interested left drink male average	0x81769ACA
+sit chair attable interested left male average	0xE7B42FE6
+sit chair attable interested right drink male average	0xCAB26CE5
+sit chair attable interested right male average	0x8EBFF16B
+sit chair attable laptop male average	0xBC102F77
+sit chair attable laptop male average (2)	0x18E41A64
+sit chair attable passedout male average	0x282AAFB0
+sit chair attable read book male average	0xC4FC24F9
+sit chair attable rollsmoke male average	0x8E11908E
+sit chair attable smoke male average	0xCA681FE7
+sit chair attable stressed male average	0x136EB74D
+sit chair attable tablet male average	0x277906BC
+sit chair attable wait male average	0xA8D07DD7
+sit chair bored male average	0x037D369F
+sit chair cellphone makeup female average	0x089A2D90
+sit chair cellphone male average	0x96AD9101
+sit chair clean rifle male average	0x34A2ABE4
+sit chair clipboard fillout male average	0xA5644C72
+sit chair depressed male average	0xD2CB9D8A
+sit chair drink cocktailglass posh male average	0x5CA8AF8C
+sit chair drink cocktailglass smoke male average	0x7EE32C55
+sit chair drink drunk male average	0xAA9A1B77
+sit chair drink fastfoodcup smoke male average	0xD7D3912D
+sit chair drink gangvibe male average	0x66C55B51
+sit chair drink male average	0x3780F770
+sit chair drink smoke male average	0x293DB535
+sit chair eat handheldfood sandwich male average	0x42621340
+sit chair exhausted female average	0x7DBC70E5
+sit chair fallasleep male average	0x6826476F
+sit chair feetonchair male average	0xD1DFDD12
+sit chair female average	0xCE2530B4
+sit chair gangvibe female average	0x39BD2F54
+sit chair groom gross male average	0x0F1D26A4
+sit chair guard rifle bored male average	0xE514302F
+sit chair ill male average	0xCF24DD08
+sit chair laptop male average	0xCA2CBE6E
+sit chair noback male average	0x27CE4DE8
+sit chair passedout male average	0x85971DBF
+sit chair read book male average	0x0F8B1DBB
+sit chair read magazine male average	0xF235D2D9
+sit chair rollcigarette male average	0xAF47382D
+sit chair slumped drink male average	0xFB2EBD32
+sit chair slumped male average	0xBC8ECB21
+sit chair slumped smoke male average	0x48C37295
+sit chair smoke blunt male average	0xAB48B0A6
+sit chair smoke male average	0x53646925
+sit chair stressed male average	0x74D507F6
+sit chair tablet male average	0x3CA30931
+sit chairmuskoka male average	0x669B3160
+sit curb cellphone female average	0xA2141127
+sit curb cry male average	0x88755249
+sit curb drink gangvibe male average	0xD466E540
+sit curb drink male average	0x43D7AD1C
+sit curb eat handheldfood male average	0xA0D0E293
+sit curb gangvibe male average	0x041CC95B
+sit curb male average	0x780C425A
+sit curb passedout male average	0xE5DE56E2
+sit curb smoke female average	0xD7D5DC84
+sit ground applysuntanlotion male average	0x05E7379F
+sit ground backonwall beg male average	0x007211B5
+sit ground backonwall cellphone male average	0x302E67D2
+sit ground backonwall depressed male average	0xC9EC1B0F
+sit ground backonwall drink male average	0x76E04655
+sit ground backonwall drunk male average	0x821D9E72
+sit ground backonwall generic male average	0xFF57ED99
+sit ground backonwall homeless male average	0xC73ECEAD
+sit ground backonwall passedout male average	0x6E779613
+sit ground backonwall smoke male average	0xB5C3659E
+sit ground bored male average	0x1C9DE9F9
+sit ground cellphone male average	0x0567F8BF
+sit ground depressed male average	0xA7F95286
+sit ground drink male average	0xCC094284
+sit ground eat handheldfood sandwich male average	0xADC6AB66
+sit ground exhausted male average	0xF27A5834
+sit ground homeless male average	0x44211B1E
+sit ground male average	0x74A70E3A
+sit ground meditate intense male average	0x581B75A5
+sit ground meditate male average	0x49A7A885
+sit ground ondrugs flakka male average	0x7FEE33B4
+sit ground ondrugs jonesing male average	0xE0752EC6
+sit ground ondrugs paranoid male average	0x75FE6929
+sit ground ondrugs stoned male average	0x9DF29BB7
+sit ground read book male average	0x407C522C
+sit ground smoke male average	0x5ECF315D
+sit ground smoke pipe male average	0x00D32D0C
+sit ground yoga male average	0xEF7C9ECA
+sit ledge cellphone male average	0xB3E7E372
+sit ledge cellphone male average (2)	0x9F1EA54F
+sit ledge cellphone male average (3)	0x46D14E0C
+sit ledge cellphone male average (4)	0x10D08D28
+sit ledge cellphone male average (5)	0x18F59B29
+sit ledge cellphone male average (6)	0x4581FF15
+sit ledge drink male average	0x9E348C3B
+sit ledge drink male average (2)	0x3C99B856
+sit ledge drink male average (3)	0x57E0874C
+sit ledge drink male average (4)	0x2A0B26E6
+sit ledge drink male average (5)	0x9465F1B7
+sit ledge drink male average (6)	0xB30CFAEC
+sit ledge eat handheldfood sandwich male average	0xCE33FB04
+sit ledge eat handheldfood sandwich male average (2)	0x3EF06DF2
+sit ledge eat handheldfood sandwich male average (3)	0x5BA0ADA5
+sit ledge eat handheldfood sandwich male average (4)	0xF79BEC95
+sit ledge eat handheldfood sandwich male average (5)	0x82C879CB
+sit ledge eat handheldfood sandwich male average (6)	0x93C3004B
+sit ledge feetup male average	0xA581424F
+sit ledge feetup male average (2)	0x9D22ED8B
+sit ledge feetup male average (3)	0x720595F2
+sit ledge feetup male average (4)	0x3C0EE809
+sit ledge feetup male average (5)	0x9B3F89DF
+sit ledge feetup male average (6)	0xB3A827DC
+sit ledge fishing male average	0x34F5D032
+sit ledge male average	0x8236B885
+sit ledge male average (2)	0x2FDE02CF
+sit ledge male average (3)	0x63B38A36
+sit ledge male average (4)	0x1A57D6C6
+sit ledge male average (5)	0x5622E470
+sit ledge male average (6)	0x0448E566
+sit ledge pool top male average	0x02C308D1
+sit ledge smoke drunk male average	0x707B59AD
+sit ledge smoke drunk male average (2)	0xB8C4E2E9
+sit ledge smoke drunk male average (3)	0x2F68544B
+sit ledge smoke drunk male average (4)	0x680E0DC4
+sit ledge smoke drunk male average (5)	0x7A97B103
+sit ledge smoke drunk male average (6)	0xB01CF82B
+sit ledge smoke male average	0x35CACE9E
+sit ledge smoke male average (2)	0xA2DE4B2E
+sit ledge smoke male average (3)	0xD6C81F83
+sit ledge smoke male average (4)	0x78C9BFDB
+sit ledge smoke male average (5)	0x135A19D6
+sit ledge smoke male average (6)	0x0B208817
+sit ledge smoke male average (7)	0x1F6B71AB
+sit ledge vomit drunk male average	0xA05F35C3
+sit ledge vomit drunk male average (2)	0x08D96093
+sit ledge vomit drunk male average (3)	0x6B10216D
+sit ledge vomit drunk male average (4)	0x2D59B270
+sit ledge vomit drunk male average (5)	0xDA26A1FD
+sit ledge vomit drunk male average (6)	0x8D8DF522
+sit officechair atdesk cellphone male average	0x51CF9A20
+sit officechair atdesk feetup male average	0xC18B708B
+sit officechair atdesk laptop female average	0x05F5805C
+sit officechair attable male average	0xCEDDB381
+sit officechair male average	0xBC6C3E39
+sit onpicnictable male average	0xE6D08502
+sit ontable male average	0xF1DC3DEB
+sit railing male average	0x3F524D8E
+sit sofa interested left female average	0x77D283F2
+sit sofa interested right male average	0xF4DD2DA1
+sit sofa leftside bored male average	0x29CA37CC
+sit sofa leftside drink male average	0x7AAB3F3A
+sit sofa leftside male average	0x6E4D81EE
+sit sofa leftside smoke male average	0x7F189239
+sit sofa middle bored female average	0x966C6544
+sit sofa middle drink female average	0x7E3A8C0F
+sit sofa middle male average	0xDCB81ADD
+sit sofa middle smoke male average	0xBB15628B
+sit sofa middle watchtv male average	0xA16BAC02
+sit sofa rightside bored male average	0x3934354A
+sit sofa rightside drink male average	0x6B7E5292
+sit sofa rightside male average	0xE401DEB2
+sit sofa rightside smoke male average	0x8A3FD5BC
+sit sofa rightside watchtv male average	0x2ED39A75
+sit steps cellphone male average	0x878CF877
+sit steps drink male average	0x73596214
+sit steps male average	0xC0364B35
+sit steps read male average	0xDEFE3FE2
+sit steps smoke joint male average	0xCF6A3946
+sit steps smoke male average	0xAB1DF317
+@Stand
+stand applysuntanlotion male average	0x663E823F
+stand armscrossed gangvibe male average	0x209CE39D
+stand armscrossed gangvibe smoke male average	0xC62144F0
+stand armscrossed male average	0x240964F6
+stand armscrossed male xxl	0xD80F2705
+stand binoculars male average	0x9DFF1839
+stand browse armscrossed male average	0x8EFE1A7D
+stand browse lowshelf male average	0x7D7D1A98
+stand browse medshelf male average	0xD09D982D
+stand browse table male average	0x254CE80A
+stand browse window male average	0x1B0344F7
+stand burpee male average	0x281E9F1E
+stand camera takephoto male average	0x7A36875A
+stand cellphone camera male average	0xF7356024
+stand cellphone camera overhead male average	0x8DCC66AD
+stand cellphone camera selfie male average	0x966B6182
+stand cellphone gangvibe male average	0x68299154
+stand cellphone male average	0xA98783F1
+stand cellphone payterminal male average	0xFED8352F
+stand checkmap male average	0xE7FE060B
+stand cheer drink male average	0x0B063999
+stand cheer male average	0x739EC644
+stand cheer smoke male average	0x4F0067B6
+stand clean bar male average	0xBAE80858
+stand clean counter male average	0xAFD0179D
+stand clean counter spraybottle male average	0x36D38CE5
+stand clean table male average	0xC1B4D5A9
+stand clean table spraybottle male average	0x0CD3EC7B
+stand clean window male average	0x435A0DA1
+stand clipboard inventory male average	0xD5BA327D
+stand counter browse glasscase male average	0x6C65611F
+stand counter laptop male average	0x478E9675
+stand counter shopkeeper male average	0x42F05C9B
+stand curls botharmsalternating male average	0x1C1FF1BA
+stand dance drunk med female average	0x49BEC0A6
+stand dance hiphop cringe med male average	0xEC6DDEF7
+stand dance hiphop high female average	0xA9227024
+stand dance hiphop low male average	0x24B4D1A8
+stand dance hiphop med male average	0x2D4B22B4
+stand dance hiphop sexy high female average	0xCB4A4E11
+stand dance hiphop sexy low male average	0x07A03705
+stand dance hiphop smoke male average	0x74D2C4DA
+stand dance hiphop withproprhand low male average	0x0DEB24D1
+stand dance hiphop withproprhand med male average	0x707F6DA9
+stand dance latin high female average	0xC8C29E86
+stand dance latin low male average	0x77B9DB1C
+stand dance latin med female average	0x562CB17D
+stand dance latin sexy high female average	0x1A2F6C3C
+stand dance latin sexy low male average	0xC698A304
+stand dance rock drink high male average	0xDDE17995
+stand dance rock drink low male average	0x1C597AC0
+stand dance rock drink max male average	0x4C3FB54F
+stand dance rock drink med male average	0xF07EF94F
+stand dance rock high male average	0x7801796B
+stand dance rock low male average	0x34958448
+stand dance rock max male average	0x2FA1F412
+stand dance rock med male average	0x6BDDE801
+stand dance rock sexy high male average	0xD5B73992
+stand dance rock sexy low male average	0x183B34EE
+stand dance rock sexy max male average	0xEF048FFD
+stand dance rock sexy med male average	0x777E1C7E
+stand dance techno cringe high male average	0x92372543
+stand dance techno cringe max male average	0x554C8154
+stand dance techno cringe med male average	0x9C030B20
+stand dance techno handsinair high male average	0xC3ED327F
+stand dance techno handsinair low male average	0xBC467459
+stand dance techno handsinair max male average	0x456735B1
+stand dance techno handsinair med male average	0xB99AA242
+stand dance techno high male average	0xAF92DD46
+stand dance techno low male average	0x431C74E2
+stand dance techno max male average	0xFC243571
+stand dance techno med male average	0x7785B0CE
+stand dance techno sexy high female average	0xEB184842
+stand dance techno sexy low male average	0x05FC4868
+stand drill wall male average	0x4EDF0519
+stand drink cellphone male average	0xF65E45FB
+stand drink drunk male average	0x3F43F172
+stand drink gangvibe male average	0xC5F4E955
+stand drink male average	0x68AA60CB
+stand dumbbell frontraises male average	0x66013227
+stand dumbbell shrug male average	0x21DB11A2
+stand eat handheldfood sandwich male average	0xA399EA23
+stand exhausted male average	0xCFC20DF1
+stand fishing male average	0x9BD450A8
+stand generic gangvibe male average	0x5C7082E0
+stand generic male average	0x219B88D6
+stand golf driver male average	0x15D77D4C
+stand golf driver male average range	0xCF24C82F
+stand golf longiron male average	0xD74B1EF9
+stand golf scorecard male average	0xF9BC476C
+stand grabberarm pickup trash female average	0x6FCA9678
+stand guard unarmed male average	0xAD5C9085
+stand hammer wall male average	0x9315BEAD
+stand hedgeclippers male average	0xD1BA5830
+stand hedgetrimmer male average	0x802A21FA
+stand ill male average	0xCEAEE720
+stand inpool male average	0x392DFEC2
+stand inspect caronlift undercarriage male average	0x2CD80E44
+stand inspect male average	0xA1784D18
+stand inwater edgeofpool ledge male average	0x27FC15A4
+stand inwater edgeofpool stand male average	0x65A77D70
+stand lateralraises male average	0x71B2E70E
+stand leafblower male average	0x91CDDBB7
+stand look inwindow creepy male average	0x49C67393
+stand mirror selfie male average	0x4902EAC8
+stand mirror tall male average	0x9A394245
+stand mop floor bucket putdown male average	0x6013A401
+stand mop floor male average	0x2BAB131E
+stand pee male average	0xA1FE7ED0
+stand police guard male average	0x797321EB
+stand proteinshake male average	0x9D696A5A
+stand rake male average	0x37B14947
+stand read magazine male average	0x45252D74
+stand scan box warehouseshelf male average	0x06F53FB5
+stand shopkeeper male average	0x2380A8BF
+stand smoke blunt hiphop male average	0xE6A22895
+stand smoke drunk male average	0x2C43D2FF
+stand smoke gangvibe male average	0x9C6DD335
+stand smoke male average	0x53C5566F
+stand smoke pipe male average	0x9D68B197
+stand squats male average	0x72CD03E6
+stand stressed male average	0x151CCB19
+stand stretch arms male average	0xD9FB3C93
+stand stretch female average	0x65591ABB
+stand surveyconstruction male average	0x1A3AB9C6
+stand sweep withdustpan male average	0x5D59F505
+stand sweep withpushbroom male average	0xD12777CE
+stand sweep withpushbroom male average (2)	0x2CA7F430
+stand sweep withstrawbroom male average	0x359B2A4B
+stand table baggingpills male average	0x5AD7D015
+stand tablet male average	0x671519D0
+stand till soil male average	0xDB4724A2
+stand tweak male average	0x5FD414D0
+stand wait male average	0xC6315488
+stand wateringcan planters female average	0xF585EC47
+stand weedwacker ground male average	0x44A13EDA
+stand weld counter male average	0xE4166A86
+stand workbench clean carpart male average	0x87E0781F
+stand write notebook male average	0x34609DAC
+@Lean
+lean bar front dance rock med male average	0x70A9ECD3
+lean bar front drink drunk male average	0x4AB7AA08
+lean bar front male average	0x22244739
+lean bar interested left male average	0xCF0BA1EF
+lean bar onback dance drink rock med male average	0x3F14E626
+lean bar onback drink male average	0x981E65D0
+lean bar onback interested front female average	0x94246746
+lean bar onback male average	0xCC6AFF08
+lean bar onleft drink drunk female average	0xD9D25EF2
+lean bar onleft drink male average	0x2614F090
+lean bar onleft male average	0x2F3D3F3F
+lean bar onright drink drunk female average	0x4A269468
+lean bar onright drink female average	0x95964261
+lean bar onright female average	0x81F4EF45
+lean bar onright interested female average	0x9885F3F1
+lean chainlinkfence front female average	0xED4A0E06
+lean counter male average	0xE713B2CA
+lean counter onback male average	0xD123DC52
+lean counter texting male average	0xBCD362C5
+lean post onleft female average	0xA6E5EC27
+lean post onright female average	0xF9AB6F11
+lean railing front cellphone camera male average	0x7CCD8C4E
+lean railing front cellphone male average	0xF3343A59
+lean railing front dance hiphop med male average	0xDA153B54
+lean railing front dance techno med male average	0x45507444
+lean railing front drink drunk female average	0x7AE9D82E
+lean railing front drink female average	0xA1397A50
+lean railing front drunk male average	0x4934FB32
+lean railing front drunk smoke male average	0x45080F76
+lean railing front male average	0xE947F606
+lean railing front male average (2)	0x6BBA8379
+lean railing front smoke male average	0x2DBAD9FC
+lean railing front vomit drunk male average	0x6DFADDF9
+lean railing onback dance drink rock med male average	0xBC0AF755
+lean railing onback dance hiphop withproprhand low male average	0x35DDC03E
+lean railing onback dance techno low male average	0xF473D08C
+lean railing onback drink female average	0xC18DCFB7
+lean railing onback female average	0xDA9A5D5D
+lean railing onback smoke female average	0x215F6001
+lean railing onleft cellphone male average	0x84C72295
+lean railing onleft drink female average	0xA27F81B8
+lean railing onleft female average	0x9543A08E
+lean railing onleft smoke female average	0x8AA25F61
+lean railing onright cellphone male average	0x5E34CE62
+lean railing onright drink female average	0x128F2064
+lean railing onright male average	0xA45F2C99
+lean railing onright smoke female average	0x205E9E41
+lean railing stretch male average	0xB16F0A09
+lean wall back cellphone female average	0x289A69E5
+lean wall back clipboard female average	0xD59F2AF0
+lean wall back drink drunk female average	0x16628BD9
+lean wall back drink female average	0xBB02456C
+lean wall back drink gangvibe female average	0x095F69FC
+lean wall back eat handheldfood male average	0xA0BAD646
+lean wall back female average	0xC5B2C76A
+lean wall back gangvibe female average	0xE1D399AD
+lean wall back interested female average	0xBCCE7A16
+lean wall back smoke cellphone male average	0xB0941CD8
+lean wall back smoke drunk female average	0x6981CBB9
+lean wall back smoke male average	0x4226A092
+lean wall front drunk male average	0x47C8A52B
+lean wall onleft cellphone male average	0x7187F3F7
+lean wall onleft drink male average	0x1DC1B33D
+lean wall onleft male average	0x8B90CC21
+lean wall onleft smoke female average	0xE7ECB39A
+lean wall onright cellphone male average	0x48E3E85C
+lean wall onright drink male average	0x23D33338
+lean wall onright male average	0xCFCF7AA5
+lean wall onright smoke female average	0xC5B83646
+@Lie down
+lying beachchair flat sunbathe facedown male average	0x256E182A
+lying beachchair flat sunbathe faceup male average	0xAED6A34C
+lying beachchair noarmrest read book female average	0xC82A72EE
+lying beachchair read book female average	0x162319AD
+lying bench passedout male average	0x558C9C86
+lying bench sleep male average	0x382DEFF5
+lying cabanabed left cellphone female average	0x80DCFA90
+lying cabanabed left drink female average	0x83D89310
+lying cabanabed left onleft female average	0x02798CD9
+lying cabanabed left onright female average	0x0EC4A567
+lying cabanabed left read female average	0xCDB3E362
+lying cabanabed left smoke female average	0xA8FEBF47
+lying cabanabed right cellphone female average	0x8C1CE2F3
+lying cabanabed right drink female average	0x389F73DE
+lying cabanabed right onleft male average	0x77B22742
+lying cabanabed right onright female average	0xF2B9D1CF
+lying cabanabed right read male average	0xFEBC1160
+lying cabanabed right smoke male average	0x46A5C780
+lying ground bicyclecrunches male average	0xCA0D442A
+lying ground facedown cellphone male average	0x6F76B60F
+lying ground facedown laptop female average	0x4F17FABC
+lying ground facedown read book female average	0x34F47057
+lying ground facedown sleep male average	0xCCB80502
+lying ground high male average	0xC324C6C5
+lying ground homeless male average	0xF359A823
+lying ground onback cellphone male average	0x9074D356
+lying ground onback exhausted male average	0xF96C7EA6
+lying ground onback male average	0xC244946D
+lying ground onback read male average	0x35BCF519
+lying ground onleft cellphone male average	0x2693B4B1
+lying ground onleft male average	0x6F797360
+lying ground onleft read female average	0x7D0FFA51
+lying ground onright cellphone male average	0xC246109D
+lying ground onright male average	0x26BCB2F2
+lying ground onright read male average	0xFF0745A0
+lying ground passedout male average	0x25ABA0AF
+lying ground situps male average	0x30CF8238
+lying ground sleep pillow male average	0xCFA764BC
+lying ground sunbathe facedown male average	0xE2BCA31D
+lying ground sunbathe faceup male average	0xB8843E57
+lying plank male average	0x79245B1C
+lying sofa onback lside female average	0xA5EF17D5
+lying sofa onback rside cellphone male average	0x69D31728
+lying sofa onleft lside cellphone male average	0xA4387CAA
+lying sofa onleft lside cellphone male average (2)	0xB83C2322
+lying sofa onleft lside female average	0x5D1CA272
+lying sofa onright rside cellphone male average	0x32E07066
+lying sofa onright rside female average	0x6543649E
+lying steps passedout male average	0xB289B656
+megascenarios beachchair lying cellphone female	0x04616FAE
+megascenarios beachchair lying drink male	0xC978FDE6
+megascenarios beachchair lying sunbathe male	0x18171368
+megascenarios beachchair noarms lying cellphone male	0x426E2C80
+megascenarios beachchair noarms lying drink male	0xDE4D42B1
+megascenarios beachchair noarms lying sunbathe male	0x8444291C
+@Kneel
+kneel anglegrinder ground male average	0x0A7E6674
+kneel browse box male average	0x173F7AA1
+kneel browse garbage male average	0x37C8450D
+kneel cellphone camera male average	0x64FD2914
+kneel cellphone camera selfie male average	0xB31AA187
+kneel hammer ground male average	0x27E63611
+kneel hammer wall male average	0x0B61331A
+kneel inspect ground male average	0x0E726ECF
+kneel inspect male average	0x1A9338C9
+kneel photograph male average	0x90DADCF6
+kneel pushups ground male average	0x3C488CD6
+kneel scan box warehouseshelf male average	0x548EDBE7
+kneel vomit drunk male average	0x658FA5E4
+kneel weed male average	0xDD702D76
+@Squat
+squat ground male average	0x42ABB12B
+@Carry
+carry pickup box 1 male average	0x779AF551
+carry pickup dumbbell botharms rack male average	0xDAEC0548
+carry pickup dumbbell botharms rack male average (10)	0x860ACC48
+carry pickup dumbbell botharms rack male average (11)	0x455FB810
+carry pickup dumbbell botharms rack male average (12)	0xC3CE2809
+carry pickup dumbbell botharms rack male average (13)	0x75272B7A
+carry pickup dumbbell botharms rack male average (14)	0xA2374E12
+carry pickup dumbbell botharms rack male average (2)	0x98E27C90
+carry pickup dumbbell botharms rack male average (3)	0x6846478E
+carry pickup dumbbell botharms rack male average (4)	0x7135F246
+carry pickup dumbbell botharms rack male average (5)	0xD2CA733E
+carry pickup dumbbell botharms rack male average (6)	0x61CA2BE1
+carry pickup dumbbell botharms rack male average (7)	0x7BBCEA31
+carry pickup dumbbell botharms rack male average (8)	0x4426934A
+carry pickup dumbbell botharms rack male average (9)	0xCF89AE60
+carry pickup dumbbell leftarm rack male average	0xD3C3C442
+carry pickup dumbbell leftarm rack male average (2)	0xCCD42014
+carry pickup dumbbell leftarm rack male average (3)	0x2203B06F
+carry pickup dumbbell leftarm rack male average (4)	0x562D2BAF
+carry pickup dumbbell leftarm rack male average (5)	0x4805B67E
+carry pickup dumbbell leftarm rack male average (6)	0x8C95B0FB
+carry pickup dumbbell rightarm rack male average	0xF0B98E0A
+carry pickup dumbbell rightarm rack male average (2)	0x38608E56
+carry pickup dumbbell rightarm rack male average (3)	0x5D712D3D
+carry pickup dumbbell rightarm rack male average (4)	0x45185A7D
+carry pickup dumbbell rightarm rack male average (5)	0xF8A8BD81
+carry pickup dumbbell rightarm rack male average (6)	0xF25ACCAD
+carry pickup golfball hole male average	0x8CD08ACC
+carry pickup golfclub cart male average	0x44A5DABE
+carry pickup golfclub ground male average	0xD1BED355
+carry pickup golfclub ground male average (2)	0xEC9C1509
+carry putdown box male average	0x3B0545B0
+carry putdown broomwithdustpan male average	0x996D3ECA
+carry putdown clipboard male average	0xED1D17EB
+carry putdown drill ground male average	0x99ABDB12
+carry putdown drink onbar male average	0x0AA62A3B
+carry putdown drink ontable male average	0x08DA83F6
+carry putdown dumbbell botharms rack male average	0x9B4F0789
+carry putdown dumbbell botharms rack male average (2)	0x87B5B783
+carry putdown dumbbell botharms rack male average (3)	0x8B335448
+carry putdown dumbbell botharms rack male average (4)	0xD38086A7
+carry putdown dumbbell botharms rack male average (5)	0x0F6A83B7
+carry putdown dumbbell botharms rack male average (6)	0x3A4EFA1B
+carry putdown dumbbell botharms rack male average (7)	0x44DFF170
+carry putdown dumbbell leftarm rack male average	0x30D3C6E7
+carry putdown dumbbell leftarm rack male average (2)	0x50D0AF0F
+carry putdown dumbbell leftarm rack male average (3)	0x1207F392
+carry putdown dumbbell rightarm rack male average	0x1A61D936
+carry putdown dumbbell rightarm rack male average (2)	0x4A0A4E8A
+carry putdown dumbbell rightarm rack male average (3)	0x511F2E6E
+carry putdown golfclub cart male average	0xE984DB42
+carry putdown grabberarm trashbag ground female average	0xD28000E2
+carry putdown hammer counter male average	0x07402B8A
+carry putdown hedgeclipper ground male average	0xAAAA74BD
+carry putdown hedgetrimmer ground male average	0xD10E8119
+carry putdown jackhammer male average	0xC0C7CAAB
+carry putdown leafblower ground male average	0x57B07A07
+carry putdown magazine table male average	0x0A4A59E7
+carry putdown proteinshaker ground male average	0x37C37477
+carry putdown pushbroom male average	0xB95AABB6
+carry putdown pushbroom male average (2)	0x10082202
+carry putdown rag male average	0xC0014066
+carry putdown rake ground male average	0x07F5164B
+carry putdown sack concrete male average	0xE9B43937
+carry putdown scanner male average	0x302F756D
+carry putdown spraybottlerag male average	0x5A9D66A8
+carry putdown strawbroom male average	0x283C5598
+carry putdown tablet coffeetable male average	0x879973EA
+carry putdown tablet counter male average	0xE2E75C5D
+carry putdown tablet table male average	0x182A883B
+carry putdown wateringcan female average	0xE1E8D144
+carry putdown weedwacker male average	0x7D494973
+@With a prop
+prop atm withdrawal male average	0x873C02E9
+prop cashregister shopkeeper calm female average	0xADCC3522
+prop cashregister shopkeeper registeropen timid male average	0x08E71CA4
+prop cashregister shopkeeper tough female average	0x8C3D7CA7
+prop dipbar dips male average	0xF3D744AD
+prop flattopgrill cook meat male average	0x53DFBB0E
+prop flattopgrill cook veggies male average	0x871DAEFC
+prop garbagebin rummage plasticcan male average	0x0FF645FD
+prop generator repair male average	0x821E9167
+prop hostessbooth stand male average	0x07F7CEEB
+prop hottub sitin drink male average	0x3125C7C2
+prop hottub sitin male average	0x8937B731
+prop hottub sitin smoke male average	0x7416A5A3
+prop hottub siton drink male average	0x5BB582A5
+prop hottub siton male average	0xCE55054B
+prop hottub siton smoke female average	0x850ABD1F
+prop jackhammer ground male average	0x74ED5907
+prop parkingmeterdigital male average	0xDBD1D6A9
+prop pillpress male average	0x465AE312
+prop posiscreen enterorder male average	0x6C70AF39
+prop posiscreen waiting male average	0x87A6D911
+prop pullupbar pullup 205cm male average	0x924F0761
+prop pullupbar pullup 240cm male average	0x8EC5546E
+prop sink wash hands male average	0xF9EAE62C
+prop vendingmachine coffee male average	0x03440D83
+prop vendingmachine drink male average	0x3D027FC2
+prop workoutbench flat dumbbellfly male average	0x39A613EC
+prop workoutbench flat dumbbellpress male average	0x895F59EF
+@Use an item
+itemuse lean wall back rfootfwd lhandonthigh male average	0x3CD974BB
+itemuse lying beachchair noarmrest female average	0x2D1507A0
+itemuse lying beachchair sunbathe legsdown armsonarmrest male average	0x70978541
+itemuse sit armchair female average	0x77445D4C
+itemuse sit barstool atbar male average	0x7886A39B
+itemuse sit barstool atbar noback male average	0xB1A8DD62
+itemuse sit bench attable male average	0x695765E2
+itemuse sit bench leanback bhandonbthigh male	0x0E132F99
+itemuse sit bench leanback male	0x83D4BC3F
+itemuse sit bench male xxl	0x42ED11EE
+itemuse sit bench noback male	0x108261FD
+itemuse sit chair attable feettogether handsofftable male average	0x584E3908
+itemuse sit chair attable feettogether handsontable male average	0x6A1EDA34
+itemuse sit chair leanback male average	0x2B70AE24
+itemuse sit chair male xxl	0xEDD0C1E6
+itemuse sit chairmuskoka female average	0xFB48D8B6
+itemuse sit ledge lhandonlthigh male average	0xC06BBBF3
+itemuse sit ledge lhandonlthigh male average (2)	0xA3AF0FA5
+itemuse sit ledge lhandonlthigh male average (3)	0xD5BE4E62
+itemuse sit ledge lhandonlthigh male average (4)	0x74F2B5D1
+itemuse sit ledge lhandonlthigh male average (5)	0xFE02E3FD
+itemuse sit ledge lhandonlthigh male average (6)	0xA56954C8
+itemuse sit sofa middle male xxl	0xE555F755
+itemuse sit steps male average	0x7BC83CD5
+itemuse vehicle interior bus sit bhandonbthigh lside innerseat male average	0x9E65B61E
+itemuse vehicle interior bus sit bhandonbthigh lside outerseat male average	0x763CFBD7
+itemuse vehicle interior bus sit bhandonbthigh rside innerseat male average	0x12B482E2
+itemuse vehicle interior bus sit bhandonbthigh rside outerseat male average	0xACD2A242
+stand generic male average	0x1704788A
+stand generic male average (2)	0x80577B32
+@Player
+characters buddy lean counter onback cellphone female average	0x7E1043F0
+characters buddy lean counter onright drink female average	0x9825E48B
+characters buddy lean railing front drink beer male average	0xCE178FBF
+characters buddy lean railing front drink coffee male average	0xDFDDCBB6
+characters buddy lying bed rest cellphone male average	0xFF422EED
+characters buddy lying sofa onleft male average	0x3E5F62A0
+characters buddy prop pullupbar pullup male average	0x6E9FDFF8
+characters buddy sit barstool atbar right drink male average	0x58D27FFA
+characters buddy sit sofa club female average	0x2CE00CE4
+characters buddy sit sofa leftside frosty male average	0xEE725A35
+characters buddy sit sofa middle drink beer male average	0x9097E51F
+characters buddy sit sofa middle drink coffee male average	0xC043838B
+characters dps lean bar front male average	0xEDB262C5
+characters dps lean counter front female average	0xA36A0FA0
+characters dps lean counter onback male average	0x3039478F
+characters dps lean railing front male average	0x978F91CC
+characters dps lean railing front male average (2)	0x41680D71
+characters dps lean railing onback male average	0x0C7F9D6F
+characters dps lean railing onleft female average	0xAA84BF09
+characters dps lean railing onright male average	0xAAB38CF3
+characters dps lean wall back female average	0x3A3DEBC6
+characters dps lean wall onleft male average	0xEDFDA589
+characters dps lean wall onright male average	0x45E20082
+characters dps lying beachchair flat facedown male average	0xB88C23CD
+characters dps lying beachchair flat faceup male average	0x5F9CD832
+characters dps lying beachchair noarmrest sunbathe male average	0x736F6B34
+characters dps lying beachchair sunbathe female average	0x1B71CCEC
+characters dps lying cabanabed left onback female average	0x45631E3C
+characters dps lying cabanabed right onback female average	0x56DD3291
+characters dps sit armchair female average	0xBB88C18B
+characters dps sit barstool atbar male average	0x65CCB4C3
+characters dps sit barstool atbar noback male average	0x93A93A90
+characters dps sit barstool male average	0x6AA8ED08
+characters dps sit barstool noback male average	0xCAC616B9
+characters dps sit bed watchtv male average	0xC5F1A2A9
+characters dps sit bench attable female average	0x729E8342
+characters dps sit bench female average	0x17B79495
+characters dps sit bench noback female average	0xC5704764
+characters dps sit booth attable female average	0x0428DE6D
+characters dps sit chair attable female average	0xD2D9032D
+characters dps sit chair female average	0xC14878ED
+characters dps sit chairmuskoka female average	0x892A5018
+characters dps sit ground backonwall male average	0x26AE63AD
+characters dps sit ground male average	0x889397D6
+characters dps sit sofa atcoffeetable rightside male average	0xF36E2A9C
+characters dps sit sofa club male average	0x721199DA
+characters dps sit sofa deepseat male average	0xC130D174
+characters dps sit sofa leftside male average	0xADAF4F1A
+characters dps sit sofa middle male average	0x2D54E64B
+characters dps sit sofa rightside male average	0x0735256D
+characters dps sit sofa rightside watchtv female average	0x3265F0F6
+characters dps sit sofa watchtv female average	0x40AE8C07
+characters dps stand generic male average	0x0CD5A298
+characters dps vehicle interior bus handrail vertical onleft male average	0xAFAC6BD4
+characters dps vehicle interior bus sit lside female average	0x8438A898
+characters dps vehicle interior bus sit rside female average	0x4AC78505
+characters respawn lean railing front cellphone male average	0x68438411
+characters respawn lean railing front smoke male average	0x17674F9D
+characters respawn lean wall back cellphone male average	0x21E44859
+characters respawn lean wall back gangvibe male average	0xF0BC5E67
+characters respawn lean wall back interested male average	0xCA48D531
+characters respawn lean wall back smoke male average	0xCEFCE586
+characters respawn sit bench female average	0xD764A948
+characters respawn sit bench noback female average	0x1A1B46E1
+characters respawn sit bench noback hunch male average	0x48C38544
+characters respawn sit bench noback wake male average	0x8F22440C
+characters respawn sit chair cellphone female average	0xE85BCC38
+characters respawn sit chair drink female average	0x6808DD13
+characters respawn sit chair drink gangvibe female average	0xBA722BE2
+characters respawn sit chair gangvibe female average	0xAE3E9BAF
+characters respawn sit chair smoke female average	0x4B54EE60
+characters respawn sit ground backonwall generic male average	0x928D0B65
+characters respawn sit ground cellphone male average	0x14B8208E
+characters respawn sit ground male average	0xA1D77BBF
+characters respawn sit ground smoke male average	0x6DD7B1BD
+characters respawn stand armscrossed male average	0x03F4C5C7
+characters respawn stand cellphone gangvibe male average	0x0681068A
+characters respawn stand generic gangvibe male average	0xE6B77638
+characters respawn stand generic male average	0x46E08251
+characters respawn stand wait male average	0x27800188
+stand generic male average	0x2CB2AB0B
+@Cower
+cower barstool atbar male average	0x2DE83FA1
+cower beachchair female average	0x87748F67
+cower beachchair flat female average	0xA2E24F2F
+cower bus sit female average	0xCA18E074
+cower chair attable male average	0xD3E53D14
+cower chair attable male average (2)	0x2F807575
+cower chair attable male average (3)	0xF3B9493A
+cower chair attable male average (4)	0xC9D6B262
+cower chair attable male average (5)	0x087CD49C
+cower chair attable male average (6)	0xCF9FFF0F
+cower chair male average	0x2E979F65
+@Short ones
+characters tyrone lite sit sofa cellphone male average	0x02394357
+characters tyrone lite sit sofa leftside smoke male average	0x925F1906
+characters tyrone lite sit sofa male average	0xD8AC1DE3
+characters tyrone lite sit sofa rightside watchtv male average	0x988BA86E
+characters yasmani lite sit officechair atdesk cellphone male average	0xEBECC1DE
+characters yasmani lite sit officechair atdesk feetup male average	0xAD56A1D8
+characters yasmani lite sit officechair atdesk smoke cigar male average	0x0066E3E6
+lite lean railing front joh makeitrain far male	0xB6097F99
+lite lean railing front joh makeitrain near smoke weed female average	0x44E5537D
+lite lean railing onback joh makeitrain near female average	0xCD6E317D
+lite lean railing onleft joh makeitrain near female average	0xCBF5A016
+lite lying ground intoxicateddrugunresponsive male average	0x6D37569E
+lite sit bench intoxicateddrugunresponsive male average	0x7AFE51BE
+lite sit chair leanback joh makeitrain near female average	0x411D26CA
+lite sit chair leanback joh makeitrain near smoke weed male average	0x6E8D20EC
+lite sit chair leanforward joh makeitrain far male average	0xF76951B9
+lite sit ground backonwall intoxicateddrugunresponsive male average	0x4A31A333
+lite sit sofa leanback joh makeitrain near drink male average	0x3B56F719
+lite sit sofa leanback joh makeitrain near male average	0xD12B62F9
+lite sit sofa leanforward joh makeitrain near male average	0x2FE32222
+lite sit stage joh makeitrain near male average	0x90D164B9
+lite stand intoxicateddrugunresponsive male average	0xC68DBA5F
+lite stand intoxicateddrugunresponsive male average (2)	0xA0EDD4AB
+lite stand joh makeitrain far male average	0x41AF9245
+lite stand joh makeitrain near drink champagne male average	0xE5C6C249
+lite stand joh makeitrain near male average	0xA288F3F5
+lite stand railing onback joh makeitrain near cellphone male average	0x43C4FD52
+@Shared
+shared breakouts gen male shared standard poses crouch feettogether	0x9BA104C1
+shared breakouts gen male shared standard poses crouch lfootfwd	0x35664C23
+shared breakouts gen male shared standard poses crouch rfootfwd	0x88E358CB
+shared breakouts gen male shared standard poses kneel bkneedown	0x0EAC458D
+shared breakouts gen male shared standard poses lying ground onback	0x61A3A255
+shared breakouts gen male shared standard poses lying ground onback armsup	0xED7EF674
+shared breakouts gen male shared standard poses lying ground onfront	0xD5ABED22
+shared breakouts gen male shared standard poses lying ground onfront armsup	0x3EE4A4DE
+shared breakouts gen male shared standard poses sit chair attable feettogether handsofftable	0x60176CDA
+shared breakouts gen male shared standard poses sit chair attable feettogether handsofftable moveradjusted	0x352593DC
+shared breakouts gen male shared standard poses sit chair attable feettogether handsontable	0xB657341B
+shared breakouts gen male shared standard poses sit chair attable feettogether handsontable wproprh	0x0E07919A
+shared breakouts gen male shared standard poses sit chair feettogether	0x20ACAC6A
+shared breakouts gen male shared standard poses sit chair feettogether moveradjusted	0xA7F5B007
+shared breakouts gen male shared standard poses stand feettogether armsneutral	0x98198657
+@Big ones
+megascenarios beachchair lying cellphone female	0x5AC44130
+megascenarios beachchair lying drink male	0xBDB1600B
+megascenarios beachchair lying sunbathe male	0xDE4B0E24
+megascenarios beachchair noarms lying cellphone male	0x99C21475
+megascenarios beachchair noarms lying drink male	0x7C82C14B
+megascenarios beachchair noarms lying sunbathe male	0x8902227D
+@Swim
+swim atedgeofpool deepend facedown male average	0x039CAC23
+swim atedgeofpool deepend faceup male average	0xBC18F170
+swim atedgeofpool deepend front drink female average	0xF5BE5765
+swim atedgeofpool deepend onright drink female average	0x93897F29
+swim atedgeofpool deepend onright male average	0x0901D91E
+swim atedgeofpool shallowend facedown male average	0x313FCAFC
+swim atedgeofpool shallowend faceup male average	0x18D830FF
+swim atedgeofpool shallowend front drink male average	0xB9D603E0
+swim atedgeofpool shallowend onright drink male average	0xFF10543C
+swim atedgeofpool shallowend onright male average	0x6F2EEAA7
+@With a vehicle
+sit bench bored male average	0x866C9F36
+sit bench cellphone male average	0x566C7BF6
+sit bench noback cellphone male average	0xEC2D319A
+sit bench noback drink male average	0xB49A8780
+vehicle exterior atv inspect engine male average	0x65FE0872
+vehicle exterior atv tinker male average	0xD7B1F44E
+vehicle exterior car admire male average	0x88E7CF39
+vehicle exterior car buff hood withrag male average	0x9B61598C
+vehicle exterior car buff roof withrag male average	0xD2EF469D
+vehicle exterior car buff roof withrag right male average	0x841634AB
+vehicle exterior car buff sidepanels withrag left male average	0x32F6586A
+vehicle exterior car buff sidepanels withrag male average	0x7BD2E9EB
+vehicle exterior car clean rims left rear male average	0x1C213B2E
+vehicle exterior car clean rims male average	0x26DF0A58
+vehicle exterior car clean rims right male average	0x22255A42
+vehicle exterior car clean rims right rear male average	0x91698223
+vehicle exterior car clean windshield left male average	0x102BC798
+vehicle exterior car clean windshield right male average	0x6AE9B31A
+vehicle exterior car lean backonhood male average	0x90CD4BBE
+vehicle exterior car lean backonsidepanel left male average	0x31FCF7D8
+vehicle exterior car lean backonsidepanel male average	0xF4BCF4D1
+vehicle exterior car lean overroof female average	0xAD3F9B58
+vehicle exterior car lean overroof right female average	0xAB3E7958
+vehicle exterior car lying tinker male average	0xFB7E88AC
+vehicle exterior car sit onhood male average	0x089650EE
+vehicle exterior car sit ontrunk male average	0x3032023E
+vehicle exterior motorcycle drink left male average	0xB5371BC9
+vehicle exterior motorcycle drink right male average	0x700B3686
+vehicle exterior motorcycle tinker left male average	0xC1FF2052
+vehicle exterior motorcycle tinker right male average	0x1005DBC8
+vehicle exterior truck lean truckbedsides male average	0xF6C521B4
+vehicle exterior truck lying onhood female average	0xE430AD4C
+vehicle interact car inspectengine male average	0x1AADBD34
+vehicle interact car inspectengine withlight male average	0xA23C560A
+vehicle interior bus handrail vertical onleft male average	0x0BE92A15
+vehicle interior bus handrail vertical onright male average	0x75B7A5C7
+vehicle interior bus sit bench male average	0xAA1A4DAE
+vehicle interior bus sit lside innerseat male average	0xDD77434D
+vehicle interior bus sit lside outerseat male average	0xE9EA1B00
+vehicle interior bus sit lside outerseat male average (2)	0x55363D39
+vehicle interior bus sit read book lside innerseat male average	0x156D24F2
+vehicle interior bus sit read book lside outerseat male average	0x79B66060
+vehicle interior bus sit read book lside outerseat male average (2)	0x140ECEF9
+vehicle interior bus sit read book rside innerseat male average	0xEA1E0399
+vehicle interior bus sit read book rside outerseat male average	0xA3CC4015
+vehicle interior bus sit rside innerseat male average	0x5875E546
+vehicle interior bus sit rside outerseat male average	0x3B37F717
+@Birds
+air bird chicken crowing	0xD7F8760E	animal
+air bird chicken dead pose	0x45DF5275	animal
+air bird chicken eat	0x9D32B809	animal
+air bird chicken rest	0xEEF9D8C8	animal
+air bird chicken sleep	0xB2E38293	animal
+air bird cormorant perched	0x1071AF42	animal
+air bird cormorant perched (2)	0x832FB856	animal
+air bird crow drink	0x33FB971F	animal
+air bird crow eat	0xA670BA80	animal
+air bird crow eat perched	0xF3F6B9F9	animal
+air bird crow perched	0xF8E69766	animal
+air bird duck eat	0xBA92AFDD	animal
+air bird duck rest	0xF1E374DB	animal
+air bird eagle cower agitated	0x947B868D	animal
+air bird eagle drink	0x9BD25CD4	animal
+air bird eagle drink (2)	0x0FCA507D	animal
+air bird eagle drink (3)	0x78E61121	animal
+air bird eagle drink (4)	0x57EE4BAF	animal
+air bird eagle drink (5)	0xE03CDB1A	animal
+air bird eagle drink (6)	0x75015384	animal
+air bird eagle drink (7)	0xAAB3CE89	animal
+air bird eagle eat	0x4597F2AF	animal
+air bird eagle eat (2)	0x7BA8E2F4	animal
+air bird eagle eat (3)	0xDC3EA83A	animal
+air bird eagle eat (4)	0xC5544D36	animal
+air bird eagle eat (5)	0xD6477C81	animal
+air bird eagle eat (6)	0xEE3AD469	animal
+air bird eagle eat (7)	0xF370EA7A	animal
+air bird eagle eat perched	0xAAEB9851	animal
+air bird eagle eat perched (2)	0xDA260F93	animal
+air bird eagle eat perched (3)	0xB3C62153	animal
+air bird eagle eat perched (4)	0x5A349D2B	animal
+air bird eagle eat perched (5)	0x74E811E4	animal
+air bird eagle eat perched (6)	0xDF87200D	animal
+air bird eagle eat perched (7)	0x73835DB4	animal
+air bird eagle perched	0x36216954	animal
+air bird eagle perched (2)	0x5A82762E	animal
+air bird eagle perched (3)	0x90077E89	animal
+air bird eagle perched (4)	0x13A5310C	animal
+air bird eagle perched (5)	0xC83C9CB1	animal
+air bird eagle perched (6)	0xFF40A9A5	animal
+air bird eagle perched (7)	0xD6184C34	animal
+air bird eagle perched (8)	0xA7C21853	animal
+air bird flamingo bathe	0x21217D3A	animal
+air bird flamingo eat	0x9AE19456	animal
+air bird flamingo rest	0x643E3767	animal
+air bird flamingo sleep	0x1D305DDB	animal
+air bird frigatebird perched	0x7BAC33FE	animal
+air bird gallinule eat	0x26406B15	animal
+air bird gallinule perched	0x8A46FF03	animal
+air bird goose eat	0x4839670E	animal
+air bird goose rest	0xCDCC7A94	animal
+air bird heron catch fish	0x707222BC	animal
+air bird heron catch fish (2)	0xDBCE0401	animal
+air bird heron perched	0x190A337A	animal
+air bird heron perched (2)	0x2D38D770	animal
+air bird heron rest	0x15278BA4	animal
+air bird ibis eat	0xB55E8340	animal
+air bird ibis eat (2)	0xAFA93B7E	animal
+air bird ibis eat (3)	0x9F56EF1D	animal
+air bird parrot caged	0x0B3F4177	animal
+air bird parrot caged agitated	0x4590C427	animal
+air bird parrot perched	0x34CC3991	animal
+air bird peafowl eat	0x17F6B954	animal
+air bird pelican drink	0x9C736BCE	animal
+air bird pelican perched	0xDAC08F74	animal
+air bird pelican sleep	0xD907271F	animal
+air bird pigeon drink	0x7078C5E1	animal
+air bird pigeon eat	0x8CBB5102	animal
+air bird pigeon perched	0x81179D60	animal
+air bird pigeon rest	0xB23AB081	animal
+air bird sandpiper spotted eat	0xD6892616	animal
+air bird sandpiper spotted eat (2)	0x940D2F37	animal
+air bird sandpiper spotted eat (3)	0x5B1F9BE5	animal
+air bird seagull eat	0x26538E4B	animal
+air bird seagull eat (2)	0x57C7B5CE	animal
+air bird seagull perched	0x852BB7F8	animal
+air bird seagull perched (2)	0xFC7C5FFE	animal
+air bird seagull perched (3)	0x4963D201	animal
+air bird seagull rest	0xE23346C8	animal
+air bird seagull rest (2)	0xECD09B9A	animal
+air bird seagull rest (3)	0x4EAFD8B6	animal
+air bird sparrow bathe	0x4BBC3FC9	animal
+air bird sparrow bathe (2)	0xD24F60C6	animal
+air bird sparrow bathe (3)	0x411CDC01	animal
+air bird sparrow bathe (4)	0x3DBFC702	animal
+air bird sparrow bathe (5)	0x94E5F1BA	animal
+air bird sparrow bathe (6)	0x33BFAC10	animal
+air bird sparrow bathe (7)	0x8898E704	animal
+air bird sparrow bathe (8)	0xC300C9FF	animal
+air bird sparrow drink	0xA8886CA4	animal
+air bird sparrow drink (2)	0x5FEB1F7F	animal
+air bird sparrow drink (3)	0xF1D7B119	animal
+air bird sparrow drink (4)	0x7AF3B46F	animal
+air bird sparrow drink (5)	0xEF9F5E9E	animal
+air bird sparrow drink (6)	0xA95EDB40	animal
+air bird sparrow drink (7)	0x7900F9C1	animal
+air bird sparrow drink (8)	0x6BBB8723	animal
+air bird sparrow eat	0xF7C17F17	animal
+air bird sparrow eat (2)	0xBFF12E44	animal
+air bird sparrow eat (3)	0xC88305C8	animal
+air bird sparrow eat (4)	0x634AA6A4	animal
+air bird sparrow eat (5)	0x0CA38A33	animal
+air bird sparrow eat (6)	0x42D061EE	animal
+air bird sparrow eat (7)	0x0BD77E46	animal
+air bird sparrow eat (8)	0xDF0BF397	animal
+air bird sparrow eat (9)	0x7255BA00	animal
+air bird sparrow perched	0x76B1608D	animal
+air bird sparrow perched (2)	0xD4779B31	animal
+air bird sparrow perched (3)	0x544A3E65	animal
+air bird sparrow perched (4)	0x878B3202	animal
+air bird sparrow perched (5)	0x7D30DF30	animal
+air bird sparrow perched (6)	0xD169BEEB	animal
+air bird sparrow perched (7)	0xAE6C7FEA	animal
+air bird sparrow perched (8)	0x03006886	animal
+air bird swan eat	0x90B53B3B	animal
+air bird swan rest	0xA46E92AC	animal
+air bird turkey eat	0x7471F626	animal
+air bird vulture sunning	0x69D5214E	animal
+air bird whooping crane catch fish	0xE8BE19EE	animal
+air bird whooping crane perched	0x90E7CB6A	animal
+air bird whooping crane perched (2)	0x4C1A2CE9	animal
+air bird whooping crane perched (3)	0x7392BD3C	animal
+air bird whooping crane perched (4)	0xA7D70070	animal
+air bird woodpecker pecking tree	0x9EAB6223	animal
+@Mammals
+air bird bat hanging	0xA02CCB58	animal
+air bird bat hanging (2)	0x662C4B10	animal
+land mammal armadillo dead pose	0x4404415D	animal
+land mammal armadillo digging	0xFCBED1D9	animal
+land mammal bearblack caged cower agitated	0x6E3D75FB	animal
+land mammal bearblack eat	0x815FE34C	animal
+land mammal bearblack forage ground	0x2BE81550	animal
+land mammal bearblack rest	0x53F3FA89	animal
+land mammal bearblack sit	0x0C059789	animal
+land mammal bearblack sleep	0x51621AC4	animal
+land mammal bearblack sleep (2)	0xBA2B2BDC	animal
+land mammal bearblack sniff ground	0x1A8B70DE	animal
+land mammal bengal tiger caged animal aggressive	0x42718DA5	animal
+land mammal bengal tiger caged eat carcass	0x81C1C43B	animal
+land mammal bengal tiger caged sit	0xE93C2701	animal
+land mammal bengal tiger eat carcass	0x35F89167	animal
+land mammal bengal tiger eat carcass (2)	0x755F562B	animal
+land mammal bengal tiger rest	0x784DC106	animal
+land mammal bengal tiger sit	0x0D9A4F82	animal
+land mammal bengal tiger sit (2)	0x85BF51A2	animal
+land mammal bengal tiger sleep	0x352A1DFA	animal
+land mammal boar dead pose	0xD8764A68	animal
+land mammal boar drink	0xB9420E14	animal
+land mammal boar drink (2)	0x17910DB1	animal
+land mammal boar eat carcass	0xCA72B278	animal
+land mammal boar eat carcass (2)	0x59775BEF	animal
+land mammal boar graze	0x2E5A705E	animal
+land mammal boar graze (2)	0xB15AF58B	animal
+land mammal boar rest	0xDF0CC927	animal
+land mammal boar rest (2)	0xEF34E133	animal
+land mammal boar sit	0x62036A46	animal
+land mammal boar sit (2)	0x024FD8B5	animal
+land mammal boar sleep	0x0C82292F	animal
+land mammal boar sleep (2)	0xE4532173	animal
+land mammal bobcat caged animal aggressive	0x36B5A197	animal
+land mammal bobcat drink	0x33B5D53D	animal
+land mammal bobcat eat	0x76A5D3C5	animal
+land mammal bobcat rest	0x82D83535	animal
+land mammal bobcat sit	0xBE184D62	animal
+land mammal capuchin eating	0xE40A805C	animal
+land mammal capuchin eating (2)	0x11EB4449	animal
+land mammal capuchin eating cower	0x66B6280C	animal
+land mammal capuchin eating cower (2)	0xCCB835D7	animal
+land mammal capuchin perched	0x2A609E40	animal
+land mammal capuchin perched (2)	0x1C9B9B9E	animal
+land mammal capuchin perched cower	0x24478CC4	animal
+land mammal capuchin perched cower (2)	0xAB49EEF8	animal
+land mammal capuchin sitting	0x0DF1259C	animal
+land mammal capuchin sitting (2)	0x490AAA99	animal
+land mammal capuchin sitting cower	0x43F8C851	animal
+land mammal capuchin sitting cower (2)	0x070BFCD4	animal
+land mammal capuchin sleeping	0x9BFB9033	animal
+land mammal capuchin sleeping (2)	0xD5D2F964	animal
+land mammal capuchin sleeping cower	0xF304FC58	animal
+land mammal capuchin sleeping cower (2)	0xB9502980	animal
+land mammal cat claw sharpen	0xD9232D5A	animal
+land mammal cat drink	0x29702DCE	animal
+land mammal cat drink bowl	0x9F077BE2	animal
+land mammal cat eat	0x8F731BD5	animal
+land mammal cat eat bowl	0x2B584359	animal
+land mammal cat flop on side	0x66DD65BB	animal
+land mammal cat groom	0x6E945FC7	animal
+land mammal cat on ledge resting1m drop	0x774C6E3F	animal
+land mammal cat on ledge resting2m drop	0x336E95E0	animal
+land mammal cat on ledge resting3m drop	0xAD6BD825	animal
+land mammal cat on ledge resting4m drop	0xC6EE0E5D	animal
+land mammal cat on ledge1m drop	0x567094F1	animal
+land mammal cat on ledge2m drop	0x70AACAD1	animal
+land mammal cat on ledge3m drop	0x3FC26101	animal
+land mammal cat on ledge4m drop	0xD7EE9297	animal
+land mammal cat poop	0xD7F0DCB9	animal
+land mammal cat rest	0x00933216	animal
+land mammal cat sit	0xFD854A4E	animal
+land mammal cat sleep	0x4597BC15	animal
+land mammal chimpanzee eat pose a	0xCA04CE86	animal
+land mammal chimpanzee eat pose a cower	0x1DFC3CA7	animal
+land mammal chimpanzee eat pose b	0xD457E32C	animal
+land mammal chimpanzee eat pose b cower	0xB78EB90A	animal
+land mammal chimpanzee happy hiding in barrel	0x7593A4B8	animal
+land mammal chimpanzee happy hiding in barrel cower	0x7FADFBAC	animal
+land mammal chimpanzee happy playing with ball pose a	0x9D701B2C	animal
+land mammal chimpanzee happy playing with ball pose a cower	0x07DC5361	animal
+land mammal chimpanzee happy resting in pipe	0x3B76631F	animal
+land mammal chimpanzee happy resting in pipe cower	0x2C66EBFA	animal
+land mammal chimpanzee rest ground base 01	0xCC6CE596	animal
+land mammal chimpanzee rest ground base 02	0xA5B99830	animal
+land mammal chimpanzee rest ground pose a	0xCC49906A	animal
+land mammal chimpanzee rest ground pose a cower	0x1BCCFCA6	animal
+land mammal chimpanzee rest ground pose b	0xDE983507	animal
+land mammal chimpanzee rest ground pose b cower	0x3FD30467	animal
+land mammal chimpanzee rest tyre pose a	0x04072D81	animal
+land mammal chimpanzee rest tyre pose a cower	0x6B86F68F	animal
+land mammal chimpanzee sit ground against cage	0x1437F511	animal
+land mammal chimpanzee sit ground against cage cower	0x7A123B28	animal
+land mammal chimpanzee sit ground happy pose a	0x8787B2D9	animal
+land mammal chimpanzee sit ground happy pose a cower	0xD17C8D80	animal
+land mammal chimpanzee sit ground happy pose b	0x75468E57	animal
+land mammal chimpanzee sit ground happy pose b cower	0x40C0B36C	animal
+land mammal chimpanzee sleep ground happy pose a	0xA662FF69	animal
+land mammal chimpanzee sleep ground happy pose a cower	0xE5F2E710	animal
+land mammal chimpanzee sleep ground happy pose b	0x73FD1A9E	animal
+land mammal chimpanzee sleep ground happy pose b cower	0x5EEF2F7D	animal
+land mammal cow dead pose	0x9A5E2ED2	animal
+land mammal cow drink ground	0xCD13CBBF	animal
+land mammal cow drink trough	0xD0C04CCB	animal
+land mammal cow eat trough	0xB9AA3E5B	animal
+land mammal cow graze	0x2FC7B3A6	animal
+land mammal cow rest	0xB42ACB9F	animal
+land mammal cow sleep	0x64D6EE2C	animal
+land mammal coyote howl	0xA920A292	animal
+land mammal deer dead pose	0xC71C6510	animal
+land mammal deer drink	0x02710DA9	animal
+land mammal deer eat leaves	0xAB029AD6	animal
+land mammal deer graze	0x83941407	animal
+land mammal deer male dead pose	0xCB17A751	animal
+land mammal deer male tree rub	0x264AD7C2	animal
+land mammal deer rest	0xCFD76E24	animal
+land mammal deer sleep	0x6FBDA2B4	animal
+land mammal dog medium bark vicious	0xCF2AF8F9	animal
+land mammal dog medium beg	0x1B368D18	animal
+land mammal dog medium caged cower	0x2504B753	animal
+land mammal dog medium caged prop am cage animal 01a	0x758456F4	animal
+land mammal dog medium dig	0xAB8F4079	animal
+land mammal dog medium drink bowl	0x8A4063DB	animal
+land mammal dog medium drink ground	0x82CADE18	animal
+land mammal dog medium drink ground (2)	0xED26665F	animal
+land mammal dog medium eat bone	0xEA5A363D	animal
+land mammal dog medium eat bowl	0xB549D551	animal
+land mammal dog medium eat ground	0x7696704D	animal
+land mammal dog medium guard growl	0xA3662B0F	animal
+land mammal dog medium howl	0xC9866499	animal
+land mammal dog medium howl sit	0x640F3E2B	animal
+land mammal dog medium howl sit (2)	0x851A47F5	animal
+land mammal dog medium play toy	0xE5F0C78F	animal
+land mammal dog medium rest	0x1D26AFBF	animal
+land mammal dog medium rest (2)	0xAB674E8C	animal
+land mammal dog medium rest couch	0x52DB683F	animal
+land mammal dog medium roll ground	0xAB45B2DF	animal
+land mammal dog medium sit	0x3888F7C7	animal
+land mammal dog medium sleep	0x0A727263	animal
+land mammal dog medium sleep (2)	0x987EBCC9	animal
+land mammal dog medium sneeze	0xAE3AF30B	animal
+land mammal dog medium sniff ground	0xA2F5D360	animal
+land mammal dog medium sniff ground (2)	0xCAEC680D	animal
+land mammal dog medium stand hind legs	0x4EF04D90	animal
+land mammal dog small bark ground	0x7E5A2B71	animal
+land mammal dog small bark growl	0x99498B8C	animal
+land mammal dog small bark up	0xEF81F9FE	animal
+land mammal dog small dig	0x3C377977	animal
+land mammal dog small dog grieving	0x7A060172	animal
+land mammal dog small drink bowl	0x9F235009	animal
+land mammal dog small eat	0xC439A401	animal
+land mammal dog small poop	0x0BCD0433	animal
+land mammal dog small rest	0x71F369AD	animal
+land mammal dog small sit	0x80D1E0B4	animal
+land mammal dog small urinate exit left	0x19271C9A	animal
+land mammal dog small urinate exit right	0x72507B7C	animal
+land mammal dog x large drink bowl	0x85A71329	animal
+land mammal dog x large drink bowl (2)	0x3FF2BFC9	animal
+land mammal dog x large eat bowl	0xDD8C9AED	animal
+land mammal dog x large eat bowl (2)	0x31264148	animal
+land mammal fox dead pose	0x8ADC158A	animal
+land mammal fox dig	0x38978E4E	animal
+land mammal fox drink	0xCAAD6061	animal
+land mammal fox eat	0x7CC23B62	animal
+land mammal fox rest	0x349C915E	animal
+land mammal fox sit	0x29207A82	animal
+land mammal fox sleep	0x3623AE5B	animal
+land mammal horse graze	0x222A203F	animal
+land mammal horse graze (2)	0x32A8C3D3	animal
+land mammal horse rest	0x9F079545	animal
+land mammal horse rest (2)	0x9739EAA7	animal
+land mammal horse sleep	0x843072CF	animal
+land mammal nutria eat	0x03AB9DC5	animal
+land mammal nutria eat (2)	0xC21902BE	animal
+land mammal nutria rest	0x58EEA26C	animal
+land mammal nutria rest (2)	0xCDD94C4A	animal
+land mammal opossum dead pose	0x656A5E13	animal
+land mammal opossum eat	0x1FAA44ED	animal
+land mammal otter eat	0x2FAAB808	animal
+land mammal otter groom	0x110A597C	animal
+land mammal otter rest	0x616F717B	animal
+land mammal panther caged animal aggressive	0x57676730	animal
+land mammal panther drink	0x9908C819	animal
+land mammal panther eat	0x950A9AE8	animal
+land mammal panther rest	0x4AA291DF	animal
+land mammal panther sit	0x33F6C78E	animal
+land mammal panther sleep	0xBB6FA9F0	animal
+land mammal pig dead pose	0x35CA8515	animal
+land mammal pig drink trough	0x930651E8	animal
+land mammal pig eat trough	0x5DE98DF3	animal
+land mammal pig roll mud	0x4AAE52DB	animal
+land mammal rabbit dead pose	0xF10E408A	animal
+land mammal rabbit graze	0x916188A3	animal
+land mammal rabbit rest	0x850C194E	animal
+land mammal raccoon dead pose	0x0EBFF0F2	animal
+land mammal raccoon dig	0x59877A25	animal
+land mammal raccoon eat	0x0E327245	animal
+land mammal rat dead pose	0x78AD0D26	animal
+land mammal rat eat	0xB170EA21	animal
+land mammal rat eat (2)	0x172BEE9C	animal
+land mammal sheep drink trough	0xD584CBEC	animal
+land mammal sheep drink trough (2)	0x627F304E	animal
+land mammal sheep eat trough	0xC825B39F	animal
+land mammal sheep eat trough (2)	0xBEF8FCA9	animal
+land mammal sheep graze	0x05E2C753	animal
+land mammal sheep graze (2)	0xF809C0DB	animal
+land mammal sheep rest	0x84BA8648	animal
+land mammal sheep rest (2)	0x80641DE5	animal
+land mammal sheep sleep	0x43762019	animal
+land mammal sheep sleep (2)	0xCC8F0A5A	animal
+land mammal skunk dig	0x7E32E47F	animal
+land mammal skunk eat	0x69079A05	animal
+land mammal squirrel eat	0xEEAE3FA7	animal
+land mammal squirrel on tree	0x46ABFA31	animal
+water mammal dolphin jump	0xA56D9706	animal
+water mammal whale fin slap	0xC17B51C8	animal
+water mammal whale jump	0xCF81841B	animal
+@Reptiles
+land reptile alligator caged aggressive	0x78D7B3A9	animal
+land reptile alligator dead pose	0x2D0D5B1C	animal
+land reptile alligator rest	0x666F16BF	animal
+land reptile alligator rest (2)	0xEA0F719A	animal
+land reptile alligator rest (3)	0x02A3E014	animal
+land reptile alligator rest (4)	0x391683B0	animal
+land reptile coraleastern terrarium rest	0x2B481FA8	animal
+land reptile iguana bask	0x4C430D18	animal
+land reptile iguana dead pose	0xA23E1E6E	animal
+land reptile rattle terrarium	0xA70A9FBA	animal
+@Other animals
+land arthropod crab dead pose	0x60679479	animal
+water fish large jump	0x90C2DFDF	animal
+water fish medium jump	0x9D98A4AE	animal
+water fish small jump	0x53014167	animal

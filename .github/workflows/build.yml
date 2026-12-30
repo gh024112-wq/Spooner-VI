@@ -1,0 +1,30 @@
+name: build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the SDKs
+        shell: powershell
+        run: .\scripts\setup-deps.ps1
+      - name: Build, test, pack
+        shell: powershell
+        run: .\scripts\build.ps1 -Test -Package
+      - name: Is docs/API.md up to date
+        shell: powershell
+        run: .\scripts\gen-api.ps1 -Check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPOONER-VI
+          path: dist/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-pictures
+          path: build/tests/pictures/*.png
+          if-no-files-found: ignore
