@@ -8,21 +8,27 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Fetch the SDKs
         shell: powershell
         run: .\scripts\setup-deps.ps1
       - name: Build, test, pack
         shell: powershell
-        run: .\scripts\build.ps1 -Test -Package
+        run: |
+          # The last lines go into the public summary: the log itself needs an account.
+          try { .\scripts\build.ps1 -Test -Package *>&1 | Tee-Object build.log }
+          catch { "::error::$_"; Get-Content build.log | Where-Object { $_ -match ': (fatal )?error |LNK\d+: ' } | Select-Object -First 5 | ForEach-Object { "::error::$_" }; exit 1 }
+      - name: Run it in VISE's and Keystone's own code
+        shell: powershell
+        run: .\scripts\test-hosts.ps1
       - name: Is docs/API.md up to date
         shell: powershell
         run: .\scripts\gen-api.ps1 -Check
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: SPOONER-VI
           path: dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: menu-pictures

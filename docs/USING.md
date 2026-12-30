@@ -4,13 +4,13 @@
 
 | Key | |
 |---|---|
-| F3 | Open and close |
+| F3 | Open and close (F11 in a runtime that uses F3, such as VIctory) |
 | Up, Down, Page Up, Page Down | Move |
 | Enter | Use the option, or type its value |
 | Left, Right | Change the value; star a name in a list |
 | Backspace | Back |
 | Tab | Search: everything from the first page, that list from a list |
-| F2 | Give the option a hotkey. Then press the keys, or Backspace to take the hotkey away |
+| F2 (or F11, F6) | Give the option a hotkey. Then press the keys, or Backspace to take the hotkey away |
 
 The number pad works too: 8 2 4 6, 5 to use, 0 to go back. All of these can be changed in Settings > Menu keys.
 
@@ -63,4 +63,4 @@ In `SpoonerVI`, beside the plugin:
 
 ## When the mod unloads
 
-Insert reloads ViceHook's plugins. SPOONER-VI then deletes what it spawned and puts back gravity, time, weather, your visibility and your character. Save your scene first.
+ViceHook reloads its plugins with Insert, VISE with the key in its `ViceHook.ini`. SPOONER-VI then deletes what it spawned and puts back gravity, time, weather, your visibility and your character. Save your scene first.

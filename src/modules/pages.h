@@ -14,6 +14,10 @@ inline constexpr float kTurnSteps[] = {0.5f, 1.f, 5.f, 15.f, 45.f, 90.f};
 std::function<std::string()> needVehicle();
 std::function<std::string()> needOnFoot();
 std::function<std::string()> needThing(App& app);
+// The host and this build of the game have C, and then MORE.
+std::function<std::string()> needs(Cap c, std::function<std::string()> more = {});
+// Which parts of THINGS' looks can't be put on here, "handling, clothes". "" = none.
+std::string leftOut(const std::vector<Placed>& things);
 
 // Paint, rims, tint, neon, parts and handling of the vehicle WHICH gives. ID starts the options' ids, "" for none.
 void addCustomize(App& app, Page& page, const std::string& id, std::function<Vehicle()> which);

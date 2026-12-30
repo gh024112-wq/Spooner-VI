@@ -15,17 +15,17 @@ void Skin::park(Ped p, bool on) {
 bool Skin::wear(uint64_t model, const std::string& name, std::string& error) {
     if (myVehicle().valid()) return error = "get out of the vehicle first", false;
     if (ENTITY::IS_ENTITY_DEAD(me())) return error = "not while you are dead", false;
-    if (::autosaveRunning() == 1) return error = "the game is saving, try again in a moment", false;
+    if (host().autosaveRunning() == 1) return error = "the game is saving, try again in a moment", false;
     // No save may see the other ped, so without the hold there is no change.
-    if (::holdGameSaves(60000) == 0xFFFFFFFFu || !::holdPauseSave(60000, "Not saved: change back to your character first")) {
-        ::holdGameSaves(0), ::holdPauseSave(0, nullptr);
-        return error = "this ViceHook can't hold the game's saves here, so changing model isn't safe", false;
+    if (host().holdGameSaves(60000) == 0xFFFFFFFFu || !host().holdPauseSave(60000, "Not saved: change back to your character first")) {
+        host().holdGameSaves(0), host().holdPauseSave(0, nullptr);
+        return error = "the game's saves can't be held here, so changing model isn't safe", false;
     }
     const Ped before = me();
     const Vec3 at = position(before);
     const float face = heading(before);
     Ped fresh;
-    if (!::spawnPed(model, out(at), toRad(face), &fresh)) {
+    if (!host().spawnPed(model, out(at), toRad(face), &fresh)) {
         if (!changed()) done();
         return error = "the game refused " + name, false;
     }
@@ -40,7 +40,7 @@ bool Skin::wear(uint64_t model, const std::string& name, std::string& error) {
     if (worn_.valid()) game::remove(worn_);
     else park(own, true);
     own_ = own, worn_ = fresh, name_ = name;
-    scriptWait(0);
+    host().wait(0);
     return true;
 }
 
@@ -63,14 +63,14 @@ bool Skin::restore() {
 void Skin::done() {
     own_ = worn_ = {};
     name_.clear();
-    ::holdGameSaves(0);
-    ::holdPauseSave(0, nullptr);
+    host().holdGameSaves(0);
+    host().holdPauseSave(0, nullptr);
 }
 
 void Skin::tick() {
     if (!changed()) return;
-    ::holdGameSaves(5000);
-    ::holdPauseSave(5000, "Not saved: change back to your character first");
+    host().holdGameSaves(5000);
+    host().holdPauseSave(5000, "Not saved: change back to your character first");
     const Ped now = me();
     if (now == own_ || !exists(own_)) {  // the story took over, or a save was loaded
         if (exists(own_)) park(own_, false);

@@ -23,7 +23,7 @@ public:
     void setWind(float v);
     void setWaves(float v);
 
-    void apply(const WorldState& w);  // a job: a preset or a scene's world; what W leaves out stays as it is
+    std::string apply(const WorldState& w);  // gives back what could not be done here, "" for nothing. A job: a preset or a scene's world; what W leaves out stays as it is
     WorldState snapshot() const;      // HELD, with the time now
     void tick();
     void reset();                     // everything back to the game's own

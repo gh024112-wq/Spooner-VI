@@ -54,6 +54,8 @@ struct App {
     std::vector<std::string> problems;  // what didn't load, for Settings > Diagnostics
 
     void start();
+    bool held() const;  // an unknown game build the player has not agreed to: only Settings is there
+    void trustBuild();  // the player says to go on with a game build SPOONER-VI does not know
     void frame();
     void stop();   // the unload handler: no waiting
 
@@ -66,11 +68,11 @@ struct App {
     static uint64_t keyOf(const Entry& e);              // a model entry's key
 
     // A page for a whole list: shelves, groups, names, starred names on top, and its own search. PICK is the id's part
-    // before the colon ("vehicle.spawn"); hotkeys and stars are kept as "pick:name".
+    // before the colon ("vehicle.spawn"); hotkeys and stars are kept as "pick:name". NEED is what using one takes, if anything.
     PageRef list(const std::string& title, const Catalog& c, const std::string& pick, std::function<void(const Entry&)> use,
-                 const std::string& help = "");
+                 const std::string& help = "", Cap need = Cap::Count);
     // Makes list ids work as hotkeys, and puts the names in the main search.
-    void offer(const Catalog& c, const std::string& pick, const std::string& what, std::function<void(const Entry&)> use);
+    void offer(const Catalog& c, const std::string& pick, const std::string& what, std::function<void(const Entry&)> use, Cap need = Cap::Count);
 
     // Me, the selected ped or all spawned peds: who SCENARIOS, ANIMATIONS and SAVED OUTFITS act on.
     int who = 0;
@@ -89,13 +91,15 @@ struct App {
     void input(DWORD vk, bool up, bool wasDown);
 
 private:
+    void buildMenus();
     struct Press { int vk; bool up, wasDown; };
     void keys(double now);
     void press(int vk);
     bool isMenuKey(int k, int vk) const;
-    void entryItem(std::vector<Item>& out, const Entry& e, const std::string& pick, const std::function<void(const Entry&)>& use, const std::string& help);
+    void entryItem(std::vector<Item>& out, const Entry& e, const std::string& pick, const std::function<void(const Entry&)>& use, const std::string& help, Cap need);
     std::vector<Press> presses_;
     int owner_ = 0;
+    bool rebuild_ = false;
     int held_ = 0;
     double repeatAt_ = 0, last_ = 0;
     std::unordered_map<uint64_t, std::string_view> names_;

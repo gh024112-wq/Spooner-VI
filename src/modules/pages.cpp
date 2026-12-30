@@ -20,23 +20,50 @@ std::function<std::string()> needThing(App& app) {
     return [&app] { return app.things.current() ? std::string() : std::string("Nothing is selected"); };
 }
 
+std::function<std::string()> needs(Cap c, std::function<std::string()> more) {
+    return [c, more = std::move(more)] {
+        std::string no = compat().why(c);
+        return no.empty() && more ? more() : no;
+    };
+}
+
+std::string leftOut(const std::vector<Placed>& things) {
+    std::string s;
+    auto check = [&](Cap c, const char* what, auto uses) {
+        if (std::any_of(things.begin(), things.end(), uses) && !compat().why(c).empty()) s += (s.empty() ? "" : ", ") + std::string(what);
+    };
+    check(Cap::Parts, "vehicle parts", [](const Placed& d) { return !d.vehicle.parts.empty(); });
+    check(Cap::Plates, "number plates", [](const Placed& d) { return !d.vehicle.plate.empty(); });
+    check(Cap::Handling, "handling", [](const Placed& d) { return !d.vehicle.handling.empty(); });
+    check(Cap::WearClothes, "clothes", [](const Placed& d) { return !d.ped.outfit.pieces.empty(); });
+    check(Cap::BodyShape, "body shape", [](const Placed& d) { return !d.ped.outfit.body.empty(); });
+    check(Cap::Weapons, "weapons", [](const Placed& d) { return d.ped.weapon != 0; });
+    return s;
+}
+
 // ---- Vehicles ------------------------------------------------------------------------------------------------------
 
 namespace {
 
+// Why C can't be used, or OTHERWISE when that isn't the reason.
+std::string why(Cap c, const char* otherwise) {
+    const std::string no = compat().why(c);
+    return no.empty() ? otherwise : no;
+}
+
 struct Field { uint32_t key; const char* name; const char* id; float step; const char* help; };
 const Field kFields[] = {
-    {VH_HANDLING_MASS, "Mass (kg)", "mass", 50.f, "Heavier pulls away slower and is pushed less"},
-    {VH_HANDLING_SPEED_CAP, "Top speed cap (m/s)", "cap", 5.f, "The car never goes faster than this"},
-    {VH_HANDLING_GRIP, "Tyre grip", "grip", 0.05f, "Lower slides more"},
-    {VH_HANDLING_BRAKE_FORCE, "Brake force", "brake", 0.05f, ""},
-    {VH_HANDLING_HANDBRAKE_FORCE, "Handbrake force", "handbrake", 0.05f, ""},
-    {VH_HANDLING_BRAKE_BIAS, "Brake bias, front to back", "brakebias", 0.02f, "0 to 1"},
-    {VH_HANDLING_TRACTION_BIAS, "Traction bias, front to back", "tractionbias", 0.02f, "0 to 1"},
-    {VH_HANDLING_LOW_SPEED_TRACTION_LOSS, "Wheelspin pulling away", "wheelspin", 0.05f, ""},
-    {VH_HANDLING_STEERING_LOCK, "Steering lock (radians)", "steer", 0.05f, "How far the front wheels turn"},
-    {VH_HANDLING_TURN_CAP, "Turn cap (radians a second)", "turn", 0.25f, "How fast the car can turn round"},
-    {VH_HANDLING_UPSHIFT, "Upshift point", "upshift", 0.05f, "Lower shifts up sooner and gains speed slower"},
+    {HandlingMass, "Mass (kg)", "mass", 50.f, "Heavier pulls away slower and is pushed less"},
+    {HandlingSpeedCap, "Top speed cap (m/s)", "cap", 5.f, "The car never goes faster than this"},
+    {HandlingGrip, "Tyre grip", "grip", 0.05f, "Lower slides more"},
+    {HandlingBrakeForce, "Brake force", "brake", 0.05f, ""},
+    {HandlingHandbrake, "Handbrake force", "handbrake", 0.05f, ""},
+    {HandlingBrakeBias, "Brake bias, front to back", "brakebias", 0.02f, "0 to 1"},
+    {HandlingTractionBias, "Traction bias, front to back", "tractionbias", 0.02f, "0 to 1"},
+    {HandlingWheelspin, "Wheelspin pulling away", "wheelspin", 0.05f, ""},
+    {HandlingSteeringLock, "Steering lock (radians)", "steer", 0.05f, "How far the front wheels turn"},
+    {HandlingTurnCap, "Turn cap (radians a second)", "turn", 0.25f, "How fast the car can turn round"},
+    {HandlingUpshift, "Upshift point", "upshift", 0.05f, "Lower shifts up sooner and gains speed slower"},
 };
 
 // Handling can't be told from the model's own once it is read back, so what was changed is remembered by the thing.
@@ -62,8 +89,8 @@ void addCustomize(App& app, Page& page, const std::string& id, std::function<Veh
     auto put = [&app, which](uint32_t part, const std::string& name) {
         const Vehicle v = which();
         if (!exists(v)) return;
-        if (::vehicleModFits(v, part) == 0) app.notify(name + " is made for other models: it may not show");
-        if (!::addVehiclePart(v, part)) app.notify("The game did not take " + name);
+        if (host().vehicleModFits(v, part) == 0) app.notify(name + " is made for other models: it may not show");
+        if (!host().addVehiclePart(v, part)) app.notify("The game did not take " + name);
     };
     auto paint = Page::make("Paint");
     static int slot = 0;
@@ -76,9 +103,9 @@ void addCustomize(App& app, Page& page, const std::string& id, std::function<Veh
         if (!rgb) return app.notify("Type six hex digits, like FF4F9A");
         uint32_t part = 0, colour = 0;
         float distance = 0;
-        if (!::vehiclePaintNearest(which(), slot + 1, static_cast<uint32_t>(*rgb), &part, &colour, &distance)) return app.notify("The game has no paint for that slot here");
+        if (!host().vehiclePaintNearest(which(), slot + 1, static_cast<uint32_t>(*rgb), &part, &colour, &distance)) return app.notify("The game has no paint for that slot here");
         app.notify(format("%s: #%06X, the nearest the game has", slots[static_cast<size_t>(slot)].c_str(), colour));
-    }).tip("The game has a fixed palette: this picks the nearest colour in it. Your own RGB colours aren't possible").unless(need);
+    }).tip("The game has a fixed palette: this picks the nearest colour in it. Your own RGB colours aren't possible").unless(needs(Cap::Paint, need));
     page.link("Paint", paint);
 
     const auto& groups = app.looks.groups();
@@ -90,7 +117,7 @@ void addCustomize(App& app, Page& page, const std::string& id, std::function<Veh
             for (size_t i = gr.first; i < gr.first + gr.count; i++) {
                 const Entry& e = app.looks.entries()[i];
                 const auto part = static_cast<uint32_t>(parseHex(e.extra).value_or(0));
-                pg.action("", std::string(e.name), [put, part, n = std::string(e.name)] { put(part, n); }).unless(need);
+                pg.action("", std::string(e.name), [put, part, n = std::string(e.name)] { put(part, n); }).unless(needs(Cap::Parts, need));
             }
         });
         (title.rfind("Paint", 0) == 0 ? *paint : page).link(title, p);
@@ -99,10 +126,10 @@ void addCustomize(App& app, Page& page, const std::string& id, std::function<Veh
         p.items.clear();
         const Vehicle v = which();
         const VehicleLook l = exists(v) ? readVehicle(v) : VehicleLook{};
-        if (!l.partsKnown) p.empty = "Its parts can't be read";
+        if (!l.partsKnown) p.empty = why(Cap::Parts, "Its parts can't be read");
         for (uint32_t part : l.parts)
             p.action("", partName(app, part), [&app, which, part] {
-                if (!::removeVehiclePart(which(), part)) app.notify("The game did not take it off");
+                if (!host().removeVehiclePart(which(), part)) app.notify("The game did not take it off");
                 app.menu.refresh();
             }).tip("Select takes it off. " + hex(part, 8));
     })).tip("Every part on it now: paint, wheels, tint, body and performance");
@@ -110,25 +137,25 @@ void addCustomize(App& app, Page& page, const std::string& id, std::function<Veh
         const auto k = parseHex(trim(t));
         if (!k || *k > 0xFFFFFFFFull) return app.notify("Type a part's key in hex, like 0x1E999670");
         put(static_cast<uint32_t>(*k), hex(*k, 8));
-    }).unless(need);
+    }).unless(needs(Cap::Parts, need));
 
     auto handling = Page::make("Handling");
     for (const Field& f : kFields) {
         handling->number(oid("handling." + std::string(f.id)), f.name, [f] { return f.step; },
-            [which, f] { float x = 0; const Vehicle v = which(); if (exists(v)) ::vehicleHandlingGet(v, f.key, &x); return x; },
+            [which, f] { float x = 0; const Vehicle v = which(); if (exists(v)) host().vehicleHandlingGet(v, f.key, &x); return x; },
             [&app, which, f](float x) {
                 const Vehicle v = which();
-                if (!::vehicleHandlingSet(v, f.key, x)) return app.notify("The game does not take that value");
+                if (!host().vehicleHandlingSet(v, f.key, x)) return app.notify("The game does not take that value");
                 noteHandling(app, v, f.key, x);
-            }).tip(f.help).unless(need);
+            }).tip(f.help).unless(needs(Cap::Handling, need));
     }
     handling->action(oid("handling.reset"), "Back to the model's own handling", [&app, which] {
         const Vehicle v = which();
         if (!exists(v)) return;
-        ::vehicleHandlingReset(v);
+        host().vehicleHandlingReset(v);
         if (Thing* t = app.things.find(v)) t->d.vehicle.handling.clear();
         app.notify("Handling reset");
-    }).unless(need);
+    }).unless(needs(Cap::Handling, need));
     page.link("Handling", handling).tip("This vehicle only, not its model");
 }
 
@@ -138,14 +165,14 @@ void addAppearance(App& app, Page& page, const std::string& id, std::function<Pe
     auto need = [which] { return exists(which()) ? std::string() : std::string("There is no ped to change"); };
     page.link("Clothes it wears", Page::live("Clothes it wears", [&app, which](Page& p) {
         p.items.clear();
-        VhWornPiece worn[96];
+        WornPiece worn[96];
         const Ped ped = which();
-        const int n = exists(ped) ? ::pedWorn(ped, worn, 96) : -1;
-        if (n < 0) p.empty = "Its clothes can't be read";
+        const int n = exists(ped) ? host().pedWorn(ped, worn, 96) : -1;
+        if (n < 0) p.empty = why(Cap::ReadClothes, "Its clothes can't be read");
         for (int i = 0; i < std::min(n, 96); i++) {
-            const VhWornPiece w = worn[i];
+            const WornPiece w = worn[i];
             p.action("", "Piece " + hex(w.item, 8), [&app, which, w] {
-                if (!::pedWornRemove(which(), w.item)) app.notify("The game did not take it off");
+                if (!host().pedWornRemove(which(), w.item)) app.notify("The game did not take it off");
                 app.menu.refresh();
             }).tip("Select takes it off").note([w] { return "slot " + hex(w.category, 8); });
         }
@@ -153,15 +180,15 @@ void addAppearance(App& app, Page& page, const std::string& id, std::function<Pe
     page.link("Body shape", Page::live("Body shape", [&app, which](Page& p) {
         p.items.clear();
         const Ped ped = which();
-        VhBodyControl body[256];
-        const int n = exists(ped) ? ::pedBody(ped, body, 256) : -1;
-        p.empty = "This ped has no body controls";
+        BodyControl body[256];
+        const int n = exists(ped) ? host().pedBody(ped, body, 256) : -1;
+        p.empty = why(Cap::ReadBody, "This ped has no body controls");
         // Values the menu shows are kept here: reading 100 controls each frame for one row would be waste.
-        auto values = std::make_shared<std::vector<VhBodyControl>>(body, body + std::clamp(n, 0, 256));
+        auto values = std::make_shared<std::vector<BodyControl>>(body, body + std::clamp(n, 0, 256));
         for (size_t i = 0; i < values->size(); i++)
             p.number("", "Control " + hex((*values)[i].id, 8), [] { return 0.05f; }, [values, i] { return (*values)[i].value; },
                      [&app, which, values, i](float x) {
-                         if (::pedBodySet(which(), (*values)[i].id, x)) (*values)[i].value = x;
+                         if (host().pedBodySet(which(), (*values)[i].id, x)) (*values)[i].value = x;
                          else app.notify("The game did not keep that value");
                      }).tip("The game names these controls by number only. Its own animations can put one back");
     }));
@@ -169,11 +196,11 @@ void addAppearance(App& app, Page& page, const std::string& id, std::function<Pe
         const Ped from = nearestPed(15.f), to = which();
         if (!from.valid() || from == to) return app.notify("No other ped within 15 m");
         app.jobs.add("Changing clothes", [&app, from, to] {
-            const uint32_t outfit = ::outfitSave(from);
-            if (!outfit || !::outfitApply(to, outfit)) app.notify("The game did not put it on");
-            if (outfit) ::outfitRelease(outfit);
+            const uint32_t outfit = host().outfitSave(from);
+            if (!outfit || !host().outfitApply(to, outfit)) app.notify("The game did not put it on");
+            if (outfit) host().outfitRelease(outfit);
         });
-    }).unless(need);
+    }).unless(needs(Cap::Outfits, need));
 }
 
 // ---- Saves ---------------------------------------------------------------------------------------------------------
@@ -225,6 +252,7 @@ void spawnThings(App& app, std::vector<Placed> things, const std::string& what, 
             return !app.jobs.stopping();
         }, error, &made);
         if (came < of) app.notify(of == 1 ? "Not spawned: " + error : format("%s: %d of %d spawned. ", what.c_str(), came, of) + error);
+        else if (const std::string no = leftOut(things); !no.empty()) app.notify("Left out, not possible here: " + no);
         if (done && came) done(made);
         app.menu.refresh();
     });
@@ -439,10 +467,10 @@ PageRef App::thingPage(int id) {
                 const auto key = static_cast<uint32_t>(keyOf(e));
                 jobs.add("Giving a weapon", [this, id, key, name = std::string(e.name)] {
                     Thing* t = things.find(id);
-                    if (!t || !::giveWeapon(t->e, key)) return notify("The game refused it");
+                    if (!t || !host().giveWeapon(t->e, key)) return notify("The game refused it");
                     if ((t = things.find(id))) t->d.ped.weapon = key, t->d.ped.weaponName = name, WEAPON::SET_CURRENT_PED_WEAPON(t->e, key, TRUE, 0, FALSE, FALSE, 0);
                 });
-            })).note([this, id] { Thing* t = things.find(id); return t ? t->d.ped.weaponName : ""; });
+            }, "", Cap::Weapons)).note([this, id] { Thing* t = things.find(id); return t ? t->d.ped.weaponName : ""; });
             page.action("", "Heal", with([](Thing& t) { heal(t.e); }));
             page.action("", "Kill", with([](Thing& t) {
                 ENTITY::SET_ENTITY_INVINCIBLE(t.e, FALSE), ENTITY::SET_ENTITY_CAN_BE_DAMAGED(t.e, TRUE);

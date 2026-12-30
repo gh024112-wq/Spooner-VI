@@ -98,7 +98,7 @@ class SavedOutfits : public Module {
             j.set("format", "spooner-vi-outfit").set("version", 1).set("outfit", toJson(o));
             std::string error;
             app.notify(app.savedOutfits.save(name, j, error) ? format("Saved as %s (%zu pieces)", name.c_str(), o.pieces.size()) : "Not saved: " + error);
-        }).tip("Yours, or the selected ped's");
+        }).tip("Yours, or the selected ped's").unless(needs(Cap::ReadClothes));
         page.link("My outfits", savesPage(app, "My outfits", app.savedOutfits, [&app](Page& p, const std::string& name) {
             p.action("", "Wear it", [&app, name] {
                 Outfit o;
@@ -112,7 +112,7 @@ class SavedOutfits : public Module {
                                    : refused   ? format("%s: %d of %zu pieces did not go on%s", name.c_str(), refused, o.pieces.size(), other ? " (it was saved on another body)" : "")
                                                : "Wearing " + name);
                     });
-            }).tip("On whoever \"Who\" says");
+            }).tip("On whoever \"Who\" says").unless(needs(Cap::WearClothes));
         })).note([&app] { return SavedVehicles::count(app.savedOutfits); });
     }
 };

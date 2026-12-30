@@ -18,16 +18,16 @@ class WeaponMenu : public Module {
             int refused = 0;
             for (size_t i = 0; i < list.size() && !app.jobs.stopping(); i++) {
                 if (list.size() > 1) app.jobs.say(format("Weapon %zu / %zu", i + 1, list.size()));
-                if (!::giveWeapon(me(), list[i].first)) refused++, log("the game refused " + list[i].second);
+                if (!host().giveWeapon(me(), list[i].first)) refused++, log("the game refused " + list[i].second);
             }
-            app.notify(refused ? format("The game refused %d of %zu (ViceHook.log says why)", refused, list.size()) : "Gave " + what);
+            app.notify(refused ? format("The game refused %d of %zu (the log says why)", refused, list.size()) : "Gave " + what);
         });
     }
 
     void build(App& app, Page& page) override {
         auto one = [&app](const Entry& e) { give(app, std::string(e.name), {{static_cast<uint32_t>(App::keyOf(e)), std::string(e.name)}}); };
-        page.link("Give a weapon", app.list("Give a weapon", app.weapons, "weapon.give", one));
-        app.offer(app.weapons, "weapon.give", "Give weapon", one);
+        page.link("Give a weapon", app.list("Give a weapon", app.weapons, "weapon.give", one, "", Cap::Weapons));
+        app.offer(app.weapons, "weapon.give", "Give weapon", one, Cap::Weapons);
         page.link("Give a whole group", Page::live("Give a whole group", [&app](Page& p) {
             p.items.clear();
             for (size_t g = 0; g < app.weapons.groups().size(); g++) {
@@ -40,7 +40,7 @@ class WeaponMenu : public Module {
                         list.emplace_back(static_cast<uint32_t>(App::keyOf(e)), e.name);
                     }
                     give(app, std::string(it.title), std::move(list));
-                }).note([&app, g] { return format("%zu", app.weapons.groups()[g].count); });
+                }).note([&app, g] { return format("%zu", app.weapons.groups()[g].count); }).unless(needs(Cap::Weapons));
             }
         }));
         page.action("weapon.giveall", "Give every weapon", [&app] {
@@ -48,17 +48,17 @@ class WeaponMenu : public Module {
             for (const Entry& e : app.weapons.entries())
                 if (e.extra.ends_with("\tevery")) list.emplace_back(static_cast<uint32_t>(App::keyOf(e)), e.name);
             give(app, "every weapon", std::move(list));
-        });
+        }).unless(needs(Cap::Weapons));
 
         auto ammo = Page::make("Ammunition");
         ammo->toggle("weapon.endless", "Never reload", &endless_, [](bool on) { WEAPON::SET_PED_INFINITE_AMMO_CLIP(me(), on); });
         ammo->action("weapon.refill", "Fill all ammunition", [&app] {
-            VhAmmo a[64];
-            const int n = ::pedAmmo(me(), a, 64);
+            Ammo a[64];
+            const int n = host().pedAmmo(me(), a, 64);
             int filled = 0;
-            for (int i = 0; i < std::min(n, 64); i++) filled += ::pedAmmoSet(me(), a[i].weapon, a[i].magazineSize, 9999) ? 1 : 0;
+            for (int i = 0; i < std::min(n, 64); i++) filled += host().pedAmmoSet(me(), a[i].weapon, a[i].magazineSize, 9999) ? 1 : 0;
             app.notify(n <= 0 ? "You carry no weapon with ammunition" : format("Filled %d of %d", filled, n));
-        });
+        }).unless(needs(Cap::Ammo));
         page.link("Ammunition", ammo);
 
         auto shots = Page::make("What shots do");

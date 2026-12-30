@@ -13,7 +13,12 @@
 #include <unordered_map>
 
 #include "core/math.h"
+// The calls get no dllexport: a .def file lists the ones this build of the stand-in has.
+#define __declspec(x)
 #include "main.h"
+#undef __declspec
+#undef VH_API
+#define VH_API extern "C"
 
 namespace {
 
@@ -21,6 +26,7 @@ struct SimName { uint64_t id; const char* name; };
 #include "names.inc"  // from ViceHook's SDK: every native's id and name
 
 sim::State g;
+sim::Config g_config;
 struct Script { void (*main)(); LPVOID fiber = nullptr; ULONGLONG wake = 0; bool done = false; };
 std::vector<Script*> g_scripts;
 Script* g_now = nullptr;
@@ -73,6 +79,12 @@ Entity make(int kind, uint64_t model, Vector3 pos, float heading, bool ours) {
     g.things[t.handle.a] = t;
     return t.handle;
 }
+
+int featureOf(const std::string& call) {
+    const auto it = g_config.feature.find(call), rest = g_config.feature.find("");
+    return it != g_config.feature.end() ? it->second : rest != g_config.feature.end() ? rest->second : 1;
+}
+#define REFUSE_WHEN_OFF(result) if (featureOf(__func__) == 0) return result
 
 // ---- Natives -------------------------------------------------------------------------------------------------------
 
@@ -245,6 +257,7 @@ std::unordered_map<uint64_t, std::pair<const char*, Fn>>& table() {
 
 namespace sim {
 
+Config& config() { return g_config; }
 State& state() { return g; }
 Entity add(int kind, uint64_t model, Vector3 pos) { return make(kind, model, pos, 0, false); }
 
@@ -310,6 +323,10 @@ VH_API void scriptWait(DWORD ms) {
     g_now->wake = g_clock + ms;
     SwitchToFiber(g_runner);
 }
+VH_API BOOL nativeExists(uint64_t id) {
+    const auto it = table().find(id);
+    return it != table().end() && !g_config.noNatives.count(it->second.first);
+}
 VH_API void nativeInit(uint64_t id) { g_id = id, g_args.clear(); }
 VH_API void nativePush64(uint64_t v) { g_args.push_back(v); }
 VH_API uint64_t* nativeCall() {
@@ -317,6 +334,7 @@ VH_API uint64_t* nativeCall() {
     const auto it = table().find(g_id);
     if (it == table().end()) return error("a native that does not exist was called"), g_ret;
     const char* name = it->second.first;
+    if (g_config.noNatives.count(name)) return error(std::string("called a native this game does not have: ") + name), g_ret;
     if (!onScript(name)) return g_ret;
     g.calls[name]++;
     if (it->second.second) {
@@ -326,6 +344,18 @@ VH_API uint64_t* nativeCall() {
     }
     return g_ret;
 }
+namespace sim {
+void eachNative(void (*f)(uint64_t, const char*, void*), void* user) { for (const auto& [id, n] : table()) f(id, n.first, user); }
+void callNative(uint64_t id, const uint64_t* args, int n, uint64_t result[4]) {
+    static Script other;
+    g_now = &other;
+    nativeInit(id);
+    for (int i = 0; i < n; i++) nativePush64(args[i]);
+    std::memcpy(result, nativeCall(), sizeof g_ret);
+    g_now = nullptr;
+}
+Entity spawn(int kind, uint64_t model, Vector3 pos, float heading) { return make(kind, model, pos, heading, true); }
+}  // namespace sim
 VH_API void keyboardHandlerRegister(KeyboardHandler h) { g_handlers.push_back(h); }
 VH_API void keyboardHandlerUnregister(KeyboardHandler h) { std::erase(g_handlers, h); }
 VH_API BOOL keyIsDown(int vk) { return vk > 0 && vk < 255 && g.keys[vk]; }
@@ -350,11 +380,16 @@ VH_API BOOL inputOwnerPop(int) { return g.owners-- > 0; }
 VH_API void unloadHandlerRegister(HMODULE, void (*h)()) { g_unloads.push_back(h); }
 VH_API void showNotification(const char* s) { g.toasts.push_back(s); }
 VH_API void logLine(const char* s) { g.log.push_back(s); }
-VH_API uint32_t getHookVersion() { return 0x002600; }
-VH_API uint32_t getGameVersion() { return 1794606036; }
-VH_API int getGameBuildName(char* out, int cap) { return snprintf(out, static_cast<size_t>(cap), "simulator"); }
-VH_API int getLayerName(char* out, int cap) { return snprintf(out, static_cast<size_t>(cap), "simulator"); }
-VH_API int getHookFeature(const char*) { return 1; }
+VH_API uint32_t getHookVersion() {
+    char v[16] = {};
+    if (!g_config.hook && GetEnvironmentVariableA("SIM_HOOK", v, sizeof v)) return std::strtoul(v, nullptr, 16);
+    return g_config.hook ? g_config.hook : 0x002600;
+ }
+VH_API uint32_t getGameVersion() { return g_config.game; }
+VH_API int getGameBuildName(char* out, int cap) { return snprintf(out, static_cast<size_t>(cap), "%s", g_config.build.c_str()); }
+VH_API int getLayerName(char* out, int cap) { return snprintf(out, static_cast<size_t>(cap), "%s", g_config.layer.c_str()); }
+VH_API int getHookFeature(const char* name) { return featureOf(name); }
+VH_API void drawText(const char* s, float x, float y, float size, uint32_t c, int align) { drawTextFont(s, x, y, size, c, align, 0); }
 
 static void draw(sim::Draw d) { if (g.frame.size() < 20000) g.frame.push_back(std::move(d)); }
 VH_API void drawRect(float x, float y, float w, float h, uint32_t c) { draw({sim::Draw::Rect, x, y, w, h, 0, 0, 0, c, c}); }
@@ -409,16 +444,16 @@ static BOOL spawn(const char* what, int kind, uint64_t model, Vector3 pos, float
     *out = make(kind, model, pos, heading, true);
     return TRUE;
 }
-VH_API BOOL spawnObject(uint64_t m, Vector3 p, Object* o) { return spawn("spawnObject", VH_WORLD_OBJECTS, m, p, 0, o); }
-VH_API BOOL spawnVehicle(uint64_t m, Vector3 p, float h, Vehicle* o) { return spawn("spawnVehicle", VH_WORLD_VEHICLES, m, p, h, o); }
-VH_API BOOL spawnPed(uint64_t m, Vector3 p, float h, Ped* o) { return spawn("spawnPed", VH_WORLD_PEDS, m, p, h, o); }
+VH_API BOOL spawnObject(uint64_t m, Vector3 p, Object* o) { REFUSE_WHEN_OFF(FALSE); return spawn("spawnObject", VH_WORLD_OBJECTS, m, p, 0, o); }
+VH_API BOOL spawnVehicle(uint64_t m, Vector3 p, float h, Vehicle* o) { REFUSE_WHEN_OFF(FALSE); return spawn("spawnVehicle", VH_WORLD_VEHICLES, m, p, h, o); }
+VH_API BOOL spawnPed(uint64_t m, Vector3 p, float h, Ped* o) { REFUSE_WHEN_OFF(FALSE); return spawn("spawnPed", VH_WORLD_PEDS, m, p, h, o); }
 VH_API BOOL scriptSpawnCount(int kind, int* n, int* limit) {
     *n = 0, *limit = kind == VH_WORLD_VEHICLES ? 98 : kind == VH_WORLD_PEDS ? 120 : 0;
     for (const auto& [k, t] : g.things) *n += t.ours && t.kind == kind;
     return TRUE;
 }
 VH_API BOOL entityOwnerSet(Entity e, const char*) { return get(e) != nullptr; }
-VH_API int worldGetNear(int kind, const Vector3* at, float radius, Entity* out, int cap) {
+VH_API int worldGetNear(int kind, const Vector3* at, float radius, Entity* out, int cap) { REFUSE_WHEN_OFF(-1);
     if (!onScript("worldGetNear")) return -1;
     std::vector<std::pair<float, Entity>> found;
     for (const auto& [k, t] : g.things)
@@ -429,7 +464,7 @@ VH_API int worldGetNear(int kind, const Vector3* at, float radius, Entity* out, 
     return static_cast<int>(found.size());
 }
 // Things are balls of 1 m, the ground is flat.
-VH_API int raycast(const Vector3* from, const Vector3* to, int, Entity ignore, int, VhRayHit* hit) {
+VH_API int raycast(const Vector3* from, const Vector3* to, int, Entity ignore, int, VhRayHit* hit) { REFUSE_WHEN_OFF(-1);
     if (!onScript("raycast")) return -1;
     const sv::Vec3 a = v3(*from), way = v3(*to) - a;
     const float len = way.length();
@@ -451,38 +486,38 @@ VH_API int raycast(const Vector3* from, const Vector3* to, int, Entity ignore, i
 }
 VH_API BOOL worldToScreen(const Vector3*, float* x, float* y) { *x = 0.7f, *y = 0.4f; return TRUE; }
 
-VH_API int getVehicleParts(Vehicle v, uint32_t* out, int cap) {
+VH_API int getVehicleParts(Vehicle v, uint32_t* out, int cap) { REFUSE_WHEN_OFF(-1);
     const sim::Thing* t = get(v);
     if (!t || t->kind != VH_WORLD_VEHICLES) return -1;
     for (int i = 0; i < cap && i < static_cast<int>(t->parts.size()); i++) out[i] = t->parts[static_cast<size_t>(i)];
     return static_cast<int>(t->parts.size());
 }
-VH_API BOOL addVehiclePart(Vehicle v, uint32_t p) {
+VH_API BOOL addVehiclePart(Vehicle v, uint32_t p) { REFUSE_WHEN_OFF(FALSE);
     sim::Thing* t = get(v);
     if (!t) return FALSE;
     if (std::find(t->parts.begin(), t->parts.end(), p) == t->parts.end()) t->parts.push_back(p);
     return TRUE;
 }
-VH_API BOOL removeVehiclePart(Vehicle v, uint32_t p) { sim::Thing* t = get(v); return t && std::erase(t->parts, p) > 0; }
+VH_API BOOL removeVehiclePart(Vehicle v, uint32_t p) { REFUSE_WHEN_OFF(FALSE); sim::Thing* t = get(v); return t && std::erase(t->parts, p) > 0; }
 VH_API int vehicleModFits(Vehicle, uint32_t) { return -1; }
-VH_API BOOL vehiclePaintNearest(Vehicle v, int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance) {
+VH_API BOOL vehiclePaintNearest(Vehicle v, int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance) { REFUSE_WHEN_OFF(FALSE);
     if (slot < 1 || slot > 5) error("a paint slot that isn't one");
     *part = 0xBD7415B9, *colour = rgb, *distance = 0;
     return addVehiclePart(v, *part);
 }
-VH_API BOOL vehiclePlateGet(Vehicle v, char* out, int cap) { const sim::Thing* t = get(v); return t && cap > 8 && strcpy_s(out, static_cast<size_t>(cap), t->plate.c_str()) == 0; }
-VH_API BOOL vehiclePlateSet(Vehicle v, const char* s) {
+VH_API BOOL vehiclePlateGet(Vehicle v, char* out, int cap) { REFUSE_WHEN_OFF(FALSE); const sim::Thing* t = get(v); return t && cap > 8 && strcpy_s(out, static_cast<size_t>(cap), t->plate.c_str()) == 0; }
+VH_API BOOL vehiclePlateSet(Vehicle v, const char* s) { REFUSE_WHEN_OFF(FALSE);
     sim::Thing* t = get(v);
     if (!t || g.tick - t->madeAt > 60) return FALSE;
     t->plate = s;
     t->plate.resize(8, ' ');
     return TRUE;
 }
-VH_API BOOL vehicleHandlingSet(Vehicle v, uint32_t f, float x) { sim::Thing* t = get(v); if (!t || x <= 0) return FALSE; t->handling[f] = x; return TRUE; }
-VH_API BOOL vehicleHandlingGet(Vehicle v, uint32_t f, float* x) { const sim::Thing* t = get(v); if (!t) return FALSE; const auto i = t->handling.find(f); *x = i == t->handling.end() ? 1.f : i->second; return TRUE; }
+VH_API BOOL vehicleHandlingSet(Vehicle v, uint32_t f, float x) { REFUSE_WHEN_OFF(FALSE); sim::Thing* t = get(v); if (!t || x <= 0) return FALSE; t->handling[f] = x; return TRUE; }
+VH_API BOOL vehicleHandlingGet(Vehicle v, uint32_t f, float* x) { REFUSE_WHEN_OFF(FALSE); const sim::Thing* t = get(v); if (!t) return FALSE; const auto i = t->handling.find(f); *x = i == t->handling.end() ? 1.f : i->second; return TRUE; }
 VH_API void vehicleHandlingReset(Vehicle v) { if (sim::Thing* t = get(v)) t->handling.clear(); }
 
-VH_API BOOL giveWeapon(Ped p, uint32_t w) {
+VH_API BOOL giveWeapon(Ped p, uint32_t w) { REFUSE_WHEN_OFF(FALSE);
     if (!onScript("giveWeapon", true)) return FALSE;
     scriptWait(0);
     sim::Thing* t = get(p);
@@ -490,15 +525,15 @@ VH_API BOOL giveWeapon(Ped p, uint32_t w) {
     t->weapons.push_back(w);
     return TRUE;
 }
-VH_API int pedAmmo(Ped p, VhAmmo* out, int cap) {
+VH_API int pedAmmo(Ped p, VhAmmo* out, int cap) { REFUSE_WHEN_OFF(-1);
     const sim::Thing* t = get(p);
     if (!t) return -1;
     for (int i = 0; i < cap && i < static_cast<int>(t->weapons.size()); i++) out[i] = {t->weapons[static_cast<size_t>(i)], 12, 3, 20};
     return static_cast<int>(t->weapons.size());
 }
-VH_API BOOL pedAmmoSet(Ped p, uint32_t, int, int) { return get(p) != nullptr; }
-VH_API uint32_t outfitSave(Ped p) { return get(p) ? static_cast<uint32_t>(p.a) : 0; }
-VH_API BOOL outfitApply(Ped p, uint32_t o) {
+VH_API BOOL pedAmmoSet(Ped p, uint32_t, int, int) { REFUSE_WHEN_OFF(FALSE); return get(p) != nullptr; }
+VH_API uint32_t outfitSave(Ped p) { REFUSE_WHEN_OFF(0); return get(p) ? static_cast<uint32_t>(p.a) : 0; }
+VH_API BOOL outfitApply(Ped p, uint32_t o) { REFUSE_WHEN_OFF(FALSE);
     if (!onScript("outfitApply", true)) return FALSE;
     scriptWait(0);
     sim::Thing *t = get(p), *f = get({o, 0x55});
@@ -508,7 +543,7 @@ VH_API BOOL outfitApply(Ped p, uint32_t o) {
 }
 VH_API void outfitRelease(uint32_t) {}
 static uint32_t itemOf(const std::array<uint8_t, 12>& k) { uint32_t i; std::memcpy(&i, k.data(), 4); return i; }
-VH_API int pedWornKeys(Ped p, VhWornKey* out, int cap) {
+VH_API int pedWornKeys(Ped p, VhWornKey* out, int cap) { REFUSE_WHEN_OFF(-1);
     const sim::Thing* t = get(p);
     if (!t || t->kind != VH_WORLD_PEDS) return -1;
     for (int i = 0; i < cap && i < static_cast<int>(t->worn.size()); i++) {
@@ -518,13 +553,13 @@ VH_API int pedWornKeys(Ped p, VhWornKey* out, int cap) {
     }
     return static_cast<int>(t->worn.size());
 }
-VH_API int pedWorn(Ped p, VhWornPiece* out, int cap) {
+VH_API int pedWorn(Ped p, VhWornPiece* out, int cap) { REFUSE_WHEN_OFF(-1);
     const sim::Thing* t = get(p);
     if (!t || t->kind != VH_WORLD_PEDS) return -1;
     for (int i = 0; i < cap && i < static_cast<int>(t->worn.size()); i++) out[i] = {itemOf(t->worn[static_cast<size_t>(i)]), t->worn[static_cast<size_t>(i)][0]};
     return static_cast<int>(t->worn.size());
 }
-VH_API BOOL pedWornEquip(Ped p, const uint8_t* key) {
+VH_API BOOL pedWornEquip(Ped p, const uint8_t* key) { REFUSE_WHEN_OFF(FALSE);
     if (!onScript("pedWornEquip", true)) return FALSE;
     scriptWait(0);
     sim::Thing* t = get(p);
@@ -534,23 +569,23 @@ VH_API BOOL pedWornEquip(Ped p, const uint8_t* key) {
     if (std::find(t->worn.begin(), t->worn.end(), k) == t->worn.end()) t->worn.push_back(k);
     return TRUE;
 }
-VH_API BOOL pedWornRemove(Ped p, uint32_t item) { sim::Thing* t = get(p); return t && std::erase_if(t->worn, [item](const auto& k) { return itemOf(k) == item; }) > 0; }
-VH_API int pedBody(Ped p, VhBodyControl* out, int cap) {
+VH_API BOOL pedWornRemove(Ped p, uint32_t item) { REFUSE_WHEN_OFF(FALSE); sim::Thing* t = get(p); return t && std::erase_if(t->worn, [item](const auto& k) { return itemOf(k) == item; }) > 0; }
+VH_API int pedBody(Ped p, VhBodyControl* out, int cap) { REFUSE_WHEN_OFF(-1);
     const sim::Thing* t = get(p);
     if (!t || t->kind != VH_WORLD_PEDS) return -1;
     int i = 0;
     for (const auto& [k, v] : t->body) if (i < cap) out[i++] = {k, v};
     return static_cast<int>(t->body.size());
 }
-VH_API BOOL pedBodySet(Ped p, uint32_t id, float v) { sim::Thing* t = get(p); if (!t || !t->body.count(id)) return FALSE; t->body[id] = v; return TRUE; }
+VH_API BOOL pedBodySet(Ped p, uint32_t id, float v) { REFUSE_WHEN_OFF(FALSE); sim::Thing* t = get(p); if (!t || !t->body.count(id)) return FALSE; t->body[id] = v; return TRUE; }
 
-VH_API BOOL gravitySet(HMODULE m, float v) { if (!m || v < 1.6f || v > 9.8f) return FALSE; g.gravity = v; return TRUE; }
+VH_API BOOL gravitySet(HMODULE m, float v) { REFUSE_WHEN_OFF(FALSE); if (!m || v < 1.6f || v > 9.8f) return FALSE; g.gravity = v; return TRUE; }
 VH_API BOOL gravityReset(HMODULE) { g.gravity = 9.8f; return TRUE; }
 VH_API float gravityGet() { return g.gravity; }
-VH_API BOOL timecycleSet(uint32_t m, float) { if (!onScript("timecycleSet", true)) return FALSE; scriptWait(0); g.timecycle = m; return TRUE; }
+VH_API BOOL timecycleSet(uint32_t m, float) { REFUSE_WHEN_OFF(FALSE); if (!onScript("timecycleSet", true)) return FALSE; scriptWait(0); g.timecycle = m; return TRUE; }
 VH_API void timecycleClear() { g.timecycle = 0; }
 VH_API uint32_t holdGameSaves(DWORD ms) { g.savesHeld = ms > 0; return 0; }
-VH_API BOOL holdPauseSave(DWORD ms, const char*) { g.pauseSaveHeld = ms > 0; return TRUE; }
+VH_API BOOL holdPauseSave(DWORD ms, const char*) { REFUSE_WHEN_OFF(FALSE); g.pauseSaveHeld = ms > 0; return TRUE; }
 VH_API int autosaveRunning() { return 0; }
 
 // A page as another plugin would have made it.
@@ -567,3 +602,9 @@ VH_API int menuItemInfo(int page, int item, VhMenuItem* out, char* label, int la
     return out->kind;
 }
 VH_API BOOL menuItemUse(int page, int item, int value) { if (page != 7) return FALSE; g.menuUsed[item] = value; return TRUE; }
+
+// ---- For tests\hosts\order.cpp, which finds the stand-in at run time -------------------------------------------------
+
+VH_API void simReset() { sim::reset(); }
+VH_API void simTick() { sim::tick(); }
+VH_API int simLogged(const char* s) { return std::any_of(g.log.begin(), g.log.end(), [s](const std::string& l) { return l.find(s) != std::string::npos; }); }

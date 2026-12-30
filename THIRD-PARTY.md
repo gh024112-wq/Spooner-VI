@@ -20,7 +20,16 @@ from the GTA VI NativeDB of ScriptHook VI (`github.com/modpapi/scripthook-vi`, n
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: turned into C++ wrappers by ViceHook, and into a
 table here.
 
+## VISE and Keystone (only to test with)
+
+`scripts\test-hosts.ps1` fetches [VISE](https://github.com/letilav0/VISE) (MIT) and
+[Keystone](https://github.com/dazacode/keystone) (MIT or Apache-2.0), builds them and runs the plugin in them. None of
+their code is in this repository or in a release. `data/keystone/mod.json` follows Keystone's written format.
+
+The runtimes named in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) were read to see how they load mods. No code comes
+from them, nor from ViceX, whose licence doesn't allow it.
+
 ## Not affiliated
 
 Grand Theft Auto is a trademark of Take-Two Interactive. SPOONER-VI has nothing to do with Rockstar Games, Take-Two,
-the VODKA projects, ViceHook or Menyoo PC. It holds no game files and no code from Menyoo, only the idea of its menu.
+ViceHook, VISE, Keystone, ViceX, any runtime named here, or Menyoo PC. It holds no game files and no code from Menyoo, only the idea of its menu.

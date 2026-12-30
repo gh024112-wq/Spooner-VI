@@ -24,37 +24,39 @@ void World::pauseClock(bool on) {
 }
 bool World::setGravity(float strength) {
     strength = std::clamp(strength, 1.6f, 9.8f);
-    if (!::gravitySet(game::module, strength)) return false;
+    if (!host().gravitySet(strength)) return false;
     if (strength > 9.79f) held.gravity.reset();
     else held.gravity = strength;
     return true;
 }
 bool World::setTimecycle(const std::string& name, float strength) {
-    if (!::timecycleSet(joaat(name), strength)) return false;
+    if (!host().timecycleSet(joaat(name), strength)) return false;
     held.timecycle = name;
     held.timecycleStrength = strength;
     return true;
 }
 void World::clearTimecycle() {
     held.timecycle.reset(), held.timecycleStrength.reset();
-    ::timecycleClear();
+    host().timecycleClear();
 }
 void World::setRain(float v) { held.rain = v; MISC::SET_RAIN(v); }
 void World::setWind(float v) { held.wind = v; MISC::SET_WIND_SPEED(v); }
 void World::setWaves(float v) { held.waves = v; MISC::WATER_OVERRIDE_SET_STRENGTH(v); }
 
-void World::apply(const WorldState& w) {
+std::string World::apply(const WorldState& w) {
+    std::string no;
     if (w.weather) setWeather(*w.weather);
     if (w.hour) setTime(*w.hour, w.minute.value_or(0));
     if (w.clockPaused) pauseClock(*w.clockPaused);
-    if (w.gravity) setGravity(*w.gravity);
+    if (w.gravity && !setGravity(*w.gravity)) no = "gravity";
     if (w.timeScale) held.timeScale = w.timeScale;
     if (w.traffic) held.traffic = w.traffic;
     if (w.peds) held.peds = w.peds;
     if (w.rain) setRain(*w.rain);
     if (w.wind) setWind(*w.wind);
     if (w.waves) setWaves(*w.waves);
-    if (w.timecycle) setTimecycle(*w.timecycle, w.timecycleStrength.value_or(1.f));
+    if (w.timecycle && !setTimecycle(*w.timecycle, w.timecycleStrength.value_or(1.f))) no += no.empty() ? "screen look" : ", screen look";
+    return no;
 }
 
 WorldState World::snapshot() const {
@@ -88,7 +90,7 @@ void World::tick() {
 void World::reset() {
     if (held.weather) clearWeather();
     if (held.clockPaused) pauseClock(false);
-    if (held.gravity) ::gravityReset(game::module);
+    if (held.gravity) host().gravityReset();
     if (held.timeScale) MISC::SET_TIME_SCALE(1.f);
     if (held.timecycle) clearTimecycle();
     if (held.rain) MISC::SET_RAIN(0.f);

@@ -23,4 +23,5 @@ std::unique_ptr<Module> makeSceneBuilder();
 std::unique_ptr<Module> makeSettings();
 
 std::vector<std::unique_ptr<Module>> makeModules();
+std::vector<std::unique_ptr<Module>> makeSettingsOnly();  // while a game build is not trusted
 }  // namespace sv

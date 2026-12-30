@@ -1,25 +1,19 @@
-// The game as SPOONER-VI sees it: short names for the few natives and ViceHook calls everything uses.
+// The game as SPOONER-VI sees it: short names for the few natives and host calls everything uses.
 // Everything here runs on a script fiber (the menu's, or the job runner's).
 #pragma once
-#include <windows.h>
-
-#pragma warning(push, 0)
-#include "natives.h"
-#pragma warning(pop)
-
 #include <optional>
 #include <string>
 
 #include "core/math.h"
+#include "host/compat.h"
+#include "host/natives.gen.h"
 
 namespace sv {
 
-inline ::Vector3 out(const Vec3& v) { return {v.x, v.y, v.z}; }
-inline Vec3 in(const ::Vector3& v) { return {v.x, v.y, v.z}; }
+inline Vector3 out(const Vec3& v) { return {v.x, v.y, v.z}; }
+inline Vec3 in(const Vector3& v) { return {v.x, v.y, v.z}; }
 
 namespace game {
-
-extern HMODULE module;  // SpoonerVI.asi's
 
 Ped me();
 Vehicle myVehicle();   // the one the player sits in, or none

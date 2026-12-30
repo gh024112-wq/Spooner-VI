@@ -1,0 +1,14 @@
+{
+  "spec": 1,
+  "id": "gh024112-wq.spooner-vi",
+  "name": "SPOONER-VI",
+  "version": "@VERSION@",
+  "description": "A trainer and scene editor for story mode.",
+  "authors": ["gh024112-wq"],
+  "license": "MIT",
+  "kind": "plugin",
+  "framework": { "id": "vise", "version": ">=1.2.2" },
+  "entry": "plugins/SpoonerVI.asi",
+  "builds": ["xbox-1.0.2.1"],
+  "source": "https://github.com/gh024112-wq/Spooner-VI"
+}

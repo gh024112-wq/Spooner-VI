@@ -23,8 +23,8 @@ class PedMenu : public Module {
             d.invincible = safe_, d.frozen = frozen_;
             spawnThings(app, {d}, prettyName(e.name), [&app](const std::vector<int>& made) { app.things.selected = made[0]; });
         };
-        page.link("Spawn a ped", app.list("Spawn a ped", app.peds, "ped.spawn", pick));
-        app.offer(app.peds, "ped.spawn", "Spawn ped", pick);
+        page.link("Spawn a ped", app.list("Spawn a ped", app.peds, "ped.spawn", pick, "", Cap::SpawnPeds));
+        app.offer(app.peds, "ped.spawn", "Spawn ped", pick, Cap::SpawnPeds);
 
         auto how = Page::make("Spawn settings");
         how->choice("ped.behaviour", "Behaviour", {"What it likes", "Stand still", "Walk around", "Follow me", "Guard me", "Hands up"}, &behaviour_);

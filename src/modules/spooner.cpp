@@ -63,8 +63,8 @@ class Spooner : public Module {
                 if (on_ && !app.menu.isOpen()) held_ = made[0];
             });
         };
-        page.link("Spawn an object", app.list("Spawn an object", app.props, "object.spawn", pick)).tip("26,000 objects on 36 shelves. Search finds them by name");
-        app.offer(app.props, "object.spawn", "Spawn object", pick);
+        page.link("Spawn an object", app.list("Spawn an object", app.props, "object.spawn", pick, "", Cap::SpawnObjects)).tip("26,000 objects on 36 shelves. Search finds them by name");
+        app.offer(app.props, "object.spawn", "Spawn object", pick, Cap::SpawnObjects);
         page.input("spooner.byname", "Spawn an object by name or key", nullptr, [this, &app](const std::string& s) {
             const std::string n = lower(trim(s));
             if (n.empty()) return;
@@ -73,7 +73,7 @@ class Spooner : public Module {
             Placed d = newThing(app, Kind::Object, n.rfind("0x", 0) == 0 ? app.modelName(Kind::Object, *key) : n, *key, 5.f);
             d.frozen = frozen_, d.collision = solid_;
             spawnThings(app, {d}, n, [&app](const std::vector<int>& made) { app.things.selected = made[0]; });
-        }).tip("For models that aren't in the lists. 64-bit keys in hex, like 0x4892BE1F9E76DE37");
+        }).tip("For models that aren't in the lists. 64-bit keys in hex, like 0x4892BE1F9E76DE37").unless(needs(Cap::SpawnObjects));
 
         auto how = Page::make("Spawn settings");
         how->toggle("spooner.frozen", "Frozen in place", &frozen_);
@@ -85,7 +85,7 @@ class Spooner : public Module {
             .tip("Move, rotate, duplicate, attach and delete it").note([&app] { const Thing* t = app.things.current(); return t ? prettyName(t->d.title()) : "none"; });
         page.link("Everything placed", app.thingsPage("Everything placed", nullptr)).note([&app] { return format("%zu", app.things.all().size()); });
         page.action("spooner.aimed", "Select what I look at", [this, &app] { select(app, aim(100.f, mover()).entity); })
-            .tip("Things you placed, and what the game lets mods touch: cars, peds and some objects");
+            .tip("Things you placed, and what the game lets mods touch: cars, peds and some objects").unless(needs(Cap::Aiming));
         page.action("spooner.duplicate", "Duplicate the selected", [&app] { duplicate(app, {app.things.selected}, {1.f, 0, 0}); }).unless(needThing(app));
         page.action("spooner.delete", "Delete the selected", [&app] { app.things.remove(app.things.selected); }).unless(needThing(app));
 
@@ -201,7 +201,7 @@ class Spooner : public Module {
     // ---- Build mode ------------------------------------------------------------------------------------------------
 
     bool pressed(int vk) {
-        const bool now = ::keyIsDown(vk) != FALSE, was = down_[vk];
+        const bool now = host().keyIsDown(vk) != FALSE, was = down_[vk];
         down_[vk] = now;
         return now && !was;
     }
@@ -215,11 +215,11 @@ class Spooner : public Module {
         if (!t) held_ = 0;
         aim_ = aim(held_ ? distance_ : 100.f, held_ ? t->e : self);
 
-        ::blockGameInput(VH_BLOCK_MOUSE);
-        for (int vk : {'E', 'Q', 'R', 'X', 'C', 'G', 'F', 'T', 'Z'}) ::blockGameKey(vk);
-        VhMouse m{sizeof(VhMouse)};
+        host().blockGameInput(BlockMouse);
+        for (int vk : {'E', 'Q', 'R', 'X', 'C', 'G', 'F', 'T', 'Z'}) host().blockGameKey(vk);
+        Mouse m;
         int turns = 0;
-        if (::getMouseState(&m)) {
+        if (host().getMouseState(&m)) {
             if (wheelKnown_) turns = (m.wheel - wheel_) / WHEEL_DELTA;
             if (!wheelKnown_ || turns) wheel_ = m.wheel;
             wheelKnown_ = true;
@@ -227,9 +227,9 @@ class Spooner : public Module {
         if (held_) {
             distance_ = std::clamp(distance_ + static_cast<float>(turns) * std::max(0.25f, distance_ * 0.08f), 1.5f, 100.f);
             Vec3 rot = t->d.rot;
-            const float turn = (::keyIsDown(VK_SHIFT) ? 15.f : 90.f) * dt;
-            if (::keyIsDown('Q')) rot.z += turn;
-            if (::keyIsDown('R')) rot.z -= turn;
+            const float turn = (host().keyIsDown(VK_SHIFT) ? 15.f : 90.f) * dt;
+            if (host().keyIsDown('Q')) rot.z += turn;
+            if (host().keyIsDown('R')) rot.z -= turn;
             const game::Camera c = camera();
             app.things.move(*t, ground_ && aim_.hit ? aim_.at : c.pos + lookDirection(c.rot) * distance_, rot);
             if (ground_ && aim_.hit && t->d.kind == Kind::Object) OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY(t->e, TRUE, FALSE);
@@ -269,9 +269,9 @@ class Spooner : public Module {
         // A mark on the selected thing while the menu or build mode is up.
         if (on_ || app.menu.isOpen())
             if (const Thing* t = app.things.current()) {
-                const ::Vector3 at = out(position(t->e));
+                const Vector3 at = out(position(t->e));
                 float x = 0, y = 0;
-                if (::worldToScreen(&at, &x, &y)) {
+                if (host().worldToScreen(&at, &x, &y)) {
                     x *= c.aspect();
                     c.outline(x - 0.008f, y - 0.008f, 0.016f, 0.016f, accent, 0.008f, 0.002f);
                     c.text(prettyName(t->d.title()), x, y + 0.012f, 0.016f, 0xFFFFFFD0, 1);

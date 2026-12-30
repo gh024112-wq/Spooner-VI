@@ -43,14 +43,14 @@ class TimeMenu : public Module {
 
         auto pickLook = [this, &app](const Entry& e) { look(app, std::string(e.name)); };
         auto looks = Page::make("Screen looks");
-        looks->link("Every look", app.list("Every look", app.timecycles, "look.set", pickLook)).note([&w] { return w.held.timecycle.value_or("none"); });
+        looks->link("Every look", app.list("Every look", app.timecycles, "look.set", pickLook, "", Cap::ScreenLooks)).note([&w] { return w.held.timecycle.value_or("none"); });
         looks->slider("look.strength", "Strength", 0, 2, 0.1f, [this] { return strength_; }, [this, &app](float v) {
             strength_ = v;
             if (app.world.held.timecycle) look(app, *app.world.held.timecycle);
         });
         looks->action("look.clear", "No look", [&app] { app.world.clearTimecycle(); });
         page.link("Screen looks", looks).tip("The game's own colour and light settings, by the names its files give them");
-        app.offer(app.timecycles, "look.set", "Screen look", pickLook);
+        app.offer(app.timecycles, "look.set", "Screen look", pickLook, Cap::ScreenLooks);
     }
 
     void tick(App& app, float) override {

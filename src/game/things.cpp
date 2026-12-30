@@ -38,29 +38,31 @@ std::vector<std::string> Things::groups() const {
 
 int Things::add(Placed d, Entity e, bool adopted) {
     d.id = nextId_++;
-    ::entityOwnerSet(e, "SPOONER-VI");
+    host().entityOwnerSet(e, "SPOONER-VI");
     all_.push_back({std::move(d), e, adopted});
     return all_.back().d.id;
 }
 
 int Things::spawn(Placed d, std::string& error) {
     if (all_.size() >= kMaxThings) return error = "too many things placed", 0;
+    const Cap need = d.kind == Kind::Ped ? Cap::SpawnPeds : d.kind == Kind::Vehicle ? Cap::SpawnVehicles : Cap::SpawnObjects;
+    if (const std::string no = compat().why(need); !no.empty()) return error = no, 0;
     int have = 0, limit = 0;
-    const int kind = d.kind == Kind::Ped ? VH_WORLD_PEDS : d.kind == Kind::Vehicle ? VH_WORLD_VEHICLES : VH_WORLD_OBJECTS;
-    if (::scriptSpawnCount(kind, &have, &limit) && limit > 0 && have >= limit)
+    const int kind = d.kind == Kind::Ped ? NearPeds : d.kind == Kind::Vehicle ? NearVehicles : NearObjects;
+    if (host().scriptSpawnCount(kind, &have, &limit) && limit > 0 && have >= limit)
         return error = format("the game's limit of %d %ss from mods is reached", limit, kindName(d.kind)), 0;
 
     Entity e;
     BOOL ok = FALSE;
     switch (d.kind) {
-    case Kind::Object: ok = ::spawnObject(d.model, out(d.pos), &e); break;
-    case Kind::Vehicle: ok = ::spawnVehicle(d.model, out(d.pos), toRad(d.rot.z), &e); break;
-    case Kind::Ped: ok = ::spawnPed(d.model, out(d.pos), toRad(d.rot.z), &e); break;
+    case Kind::Object: ok = host().spawnObject(d.model, out(d.pos), &e); break;
+    case Kind::Vehicle: ok = host().spawnVehicle(d.model, out(d.pos), toRad(d.rot.z), &e); break;
+    case Kind::Ped: ok = host().spawnPed(d.model, out(d.pos), toRad(d.rot.z), &e); break;
     }
-    if (!ok || !exists(e)) return error = format("the game refused %s (ViceHook.log says why)", d.name.c_str()), 0;
+    if (!ok || !exists(e)) return error = format("the game refused %s (the log says why)", d.name.c_str()), 0;
     keep(e);
     // The plate can only be given within about a second of the spawn.
-    if (d.kind == Kind::Vehicle && !d.vehicle.plate.empty()) ::vehiclePlateSet(e, d.vehicle.plate.c_str());
+    if (d.kind == Kind::Vehicle && !d.vehicle.plate.empty()) host().vehiclePlateSet(e, d.vehicle.plate.c_str());
     const int id = add(std::move(d), e, false);
     Thing* t = find(id);
     setPosition(e, t->d.pos);
@@ -70,7 +72,7 @@ int Things::spawn(Placed d, std::string& error) {
     if (t->d.kind == Kind::Ped) {
         const PedLook look = t->d.ped;  // a copy: the list can change while these wait
         if (look.outfit.model) applyOutfit(e, look.outfit);
-        if (look.weapon && !::giveWeapon(e, look.weapon)) log("could not give " + look.weaponName);
+        if (look.weapon && !host().giveWeapon(e, look.weapon)) log("could not give " + look.weaponName);
         std::string why;
         if (exists(e) && !applyActivity(e, look, why)) log(why);
     }
@@ -105,7 +107,7 @@ int Things::spawnAll(const std::vector<Placed>& things, const std::function<bool
                 if (firstError.empty()) firstError = error;
             }
         }
-        scriptWait(0);
+        host().wait(0);
     }
     return came;
 }
@@ -183,7 +185,7 @@ bool Things::attach(int child, int parent, std::string& error) {
     // The unit of this native's angles isn't documented. The others take radians, so that is tried first; a thing that
     // then sits at the wrong angle is attached again in degrees, and what is nearer is kept from then on.
     auto error1 = [&]() -> float {
-        scriptWait(0), scriptWait(0);
+        host().wait(0), host().wait(0);
         c = find(child), p = find(parent);
         if (!c || !p || !exists(c->e) || !exists(p->e)) return -1.f;
         const Transform want = toWorld({position(p->e), toRad(rotation(p->e))}, {c->d.offset, toRad(c->d.offsetRot)});
@@ -222,7 +224,7 @@ void Things::detach(Thing& t) {
 void Things::letGo(int id) {
     Thing* t = find(id);
     if (!t) return;
-    ::entityOwnerSet(t->e, nullptr);
+    host().entityOwnerSet(t->e, nullptr);
     all_.erase(all_.begin() + (t - all_.data()));
     if (selected == id) selected = 0;
 }
@@ -264,10 +266,10 @@ void Things::sweep() {
 VehicleLook readVehicle(Vehicle v) {
     VehicleLook l;
     uint32_t parts[256];
-    const int n = ::getVehicleParts(v, parts, 256);
+    const int n = host().getVehicleParts(v, parts, 256);
     if (n >= 0) l.partsKnown = true, l.parts.assign(parts, parts + std::min(n, 256));
     char plate[16] = {};
-    if (::vehiclePlateGet(v, plate, sizeof plate)) l.plate = plate;
+    if (host().vehiclePlateGet(v, plate, sizeof plate)) l.plate = plate;
     // Only what a plate can be given again: the game's own hold nothing else, but a mod's might.
     if (l.plate.size() > 8 || l.plate.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ") != std::string::npos) l.plate.clear();
     l.dirt = std::clamp(VEHICLE::GET_VEHICLE_DIRT_LEVEL(v), 0.f, 15.f);
@@ -280,23 +282,23 @@ void applyVehicle(Vehicle v, const VehicleLook& l) {
         auto in = [](const std::vector<uint32_t>& list, uint32_t p) { return std::find(list.begin(), list.end(), p) != list.end(); };
         // First what is missing, as a part takes its slot's old one off; then what is still left over.
         for (uint32_t p : l.parts)
-            if (!in(has.parts, p)) ::addVehiclePart(v, p);
+            if (!in(has.parts, p)) host().addVehiclePart(v, p);
         for (uint32_t p : readVehicle(v).parts)
-            if (!in(l.parts, p)) ::removeVehiclePart(v, p);
+            if (!in(l.parts, p)) host().removeVehiclePart(v, p);
     }
     VEHICLE::SET_VEHICLE_DIRT_LEVEL(v, l.dirt);
     if (l.engineOn) VEHICLE::SET_VEHICLE_ENGINE_ON(v, TRUE, TRUE, FALSE);
     if (l.locked) VEHICLE::SET_VEHICLE_DOORS_LOCKED(v, 2);
     if (l.lights) VEHICLE::SET_VEHICLE_LIGHTS(v, l.lights);
-    for (const auto& [field, value] : l.handling) ::vehicleHandlingSet(v, field, value);
+    for (const auto& [field, value] : l.handling) host().vehicleHandlingSet(v, field, value);
 }
 
 // ---- Peds ----------------------------------------------------------------------------------------------------------
 
 Outfit readOutfit(Ped p, const std::string& modelName) {
     Outfit o;
-    VhWornKey worn[96];
-    const int n = ::pedWornKeys(p, worn, 96);
+    WornPieceKey worn[96];
+    const int n = host().pedWornKeys(p, worn, 96);
     if (n < 0) return o;
     o.model = modelOf(p);
     o.modelName = modelName;
@@ -306,28 +308,28 @@ Outfit readOutfit(Ped p, const std::string& modelName) {
         std::memcpy(k.data(), worn[i].key, 12);
         o.pieces.push_back(k);
     }
-    VhBodyControl body[256];
-    const int b = ::pedBody(p, body, 256);
+    BodyControl body[256];
+    const int b = host().pedBody(p, body, 256);
     for (int i = 0; i < std::min(b, 256); i++) o.body.emplace_back(body[i].id, body[i].value);
     return o;
 }
 
 int applyOutfit(Ped p, const Outfit& outfit) {
-    VhWornKey worn[96];
-    int n = ::pedWornKeys(p, worn, 96);
+    WornPieceKey worn[96];
+    int n = host().pedWornKeys(p, worn, 96);
     if (n < 0) return -1;
     auto itemOf = [](const WornKey& k) { uint32_t i; std::memcpy(&i, k.data(), 4); return i; };
     int refused = 0;
     for (const WornKey& k : outfit.pieces)
-        if (!::pedWornEquip(p, k.data())) refused++;
+        if (!host().pedWornEquip(p, k.data())) refused++;
     // What it wore before and the outfit doesn't have comes off last, so the ped is never bare while pieces load.
-    n = ::pedWornKeys(p, worn, 96);
+    n = host().pedWornKeys(p, worn, 96);
     for (int i = 0; i < std::min(n, 96); i++) {
         const bool wanted = std::any_of(outfit.pieces.begin(), outfit.pieces.end(), [&](const WornKey& k) { return itemOf(k) == worn[i].item; });
         // Pieces without a key can't be saved, so an outfit can't say they should go: they stay.
-        if (!wanted && worn[i].hasKey) ::pedWornRemove(p, worn[i].item);
+        if (!wanted && worn[i].hasKey) host().pedWornRemove(p, worn[i].item);
     }
-    for (const auto& [id, value] : outfit.body) ::pedBodySet(p, id, value);
+    for (const auto& [id, value] : outfit.body) host().pedBodySet(p, id, value);
     return refused;
 }
 
@@ -353,7 +355,7 @@ void playScenario(Ped p, uint32_t scenario) {
 bool playClip(Ped p, const std::string& dict, const std::string& clip, bool loop, std::string& error) {
     const int d = static_cast<int>(joaat(dict)), c = static_cast<int>(joaat(clip));
     STREAMING::REQUEST_ANIM_DICT(d);
-    for (int i = 0; i < 30 && !STREAMING::HAS_ANIM_DICT_LOADED(d); i++) scriptWait(100);
+    for (int i = 0; i < 30 && !STREAMING::HAS_ANIM_DICT_LOADED(d); i++) host().wait(100);
     if (!STREAMING::HAS_ANIM_DICT_LOADED(d)) return error = "the game did not load that animation", false;
     if (!exists(p)) return error = "the ped is gone", false;
     // The settings the game's own scripts hand this native, worked out by ViceHook's author: an 8-byte header, then the

@@ -1,5 +1,6 @@
 // The player's settings: SpoonerVI\settings.json.
 #pragma once
+#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>
@@ -16,6 +17,7 @@ const char* menuKeyTitle(int k);  // "Open and close the menu"
 struct Settings {
     Chord keys[kMenuKeys];
     std::map<std::string, Chord> hotkeys;  // a menu option's id -> the keys that run it
+    std::vector<uint32_t> trustedBuilds;   // game builds SPOONER-VI does not know and the player wants it on
     std::vector<std::string> favourites;   // ids of starred names, "vehicle.spawn:banshee"
     bool starred(const std::string& id) const;
     void star(const std::string& id);      // on, or off when it was on

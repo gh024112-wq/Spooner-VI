@@ -22,7 +22,9 @@ App::App(std::wstring dir)
 
 void App::start() {
     std::string text, error;
-    if (const std::wstring path = folder + L"\\settings.json"; GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) {
+    const std::wstring path = folder + L"\\settings.json";
+    const bool settingsFile = GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
+    if (settingsFile) {
         Json j;
         if (readFile(path, text, error) && Json::parse(text, j, error)) settings.read(j);
         else {
@@ -40,10 +42,49 @@ void App::start() {
         for (const Entry& e : c->entries()) names_[keyOf(e)] = e.name;
     things.setNamer([this](Kind k, uint64_t key) { return modelName(k, key); });
 
-    menu.notify = [this](const std::string& s) { notify(s); };
+    menu.notify = [this](const std::string& t) { notify(t); };
     menu.settingsChanged = [this] { saveSettings(); };
+    compat().start();
+    game::log(compat().report());
+    if (!settingsFile) {
+        // The first start picks keys the runtime leaves alone. Later the keys are the player's: Settings only warns.
+        settings.keys[KeyOpen].vk = freeKey(compat().runtime, {VK_F3, VK_F11, VK_F6, VK_F4});
+        settings.keys[KeyBind].vk = freeKey(compat().runtime, {VK_F2, VK_F11, VK_F6, VK_F4}, settings.keys[KeyOpen].vk);
+    }
+    buildMenus();
+    for (const std::string& p : problems) game::log("problem: " + p);
+    if (!problems.empty()) notify("SPOONER-VI: " + problems[0]);
+    last_ = seconds();
+    if (host().feature("drawText") == FeatureMissing && host().feature("drawTextFont") == FeatureMissing)
+        return notify("SPOONER-VI can't show the menu: " + compat().hostText() + " is too old");
+    const std::string key = settings.keys[KeyOpen].text();
+    if (held()) return notify("SPOONER-VI does not know this version of the game and holds back. " + key + " says more");
+    game::log(format("ready: %zu options, %zu vehicles, %zu peds, %zu objects", menu.indexed(), vehicles.entries().size(),
+                     peds.entries().size(), props.entries().size()));
+    notify("SPOONER-VI is ready. " + key + " opens it");
+    if (takesKey(compat().runtime, settings.keys[KeyOpen].vk)) notify(std::string(compat().runtime->name) + " uses " + key + " too. Settings > Menu keys changes it");
+}
+
+bool App::held() const {
+    const std::vector<uint32_t>& t = settings.trustedBuilds;
+    return !compat().build && std::find(t.begin(), t.end(), compat().host.build) == t.end();
+}
+
+void App::trustBuild() {
+    settings.trustedBuilds.push_back(compat().host.build);
+    saveSettings();
+    rebuild_ = true;  // not now: this was called from one of the pages that go
+}
+
+void App::buildMenus() {
     auto root = Page::make("SPOONER-VI");
-    modules = makeModules();
+    modules = held() ? makeSettingsOnly() : makeModules();
+    if (held()) {
+        root->info("Unknown game build", [] { return compat().buildText(); }).tip("SPOONER-VI is made for " + std::string("Xbox Series 1.0.2.1") + ". On another build a call can do something else, or stop the game");
+        root->action("compat.trust", "Use it on this build anyway", [this] {
+            menu.confirm("Go on with a game build nobody tried? Keep a copy of your saves", "Yes, go on", [this] { trustBuild(); });
+        }).tip("It is remembered for this build only. Everything stays off until then");
+    }
     for (auto& m : modules) {
         auto p = Page::make(m->title());
         m->build(*this, *p);
@@ -51,12 +92,6 @@ void App::start() {
     }
     menu.setRoot(root);
     for (const std::string& id : menu.duplicateIds()) problems.push_back("two options have the id " + id);
-    for (const std::string& p : problems) game::log("problem: " + p);
-    if (!problems.empty()) notify("SPOONER-VI: " + problems[0]);
-    last_ = seconds();
-    game::log(format("ready: %zu options, %zu vehicles, %zu peds, %zu objects", menu.indexed(), vehicles.entries().size(),
-                     peds.entries().size(), props.entries().size()));
-    notify("SPOONER-VI is ready. " + settings.keys[KeyOpen].text() + " opens it");
 }
 
 void App::saveSettings() {
@@ -75,6 +110,7 @@ void App::frame() {
     const double now = seconds();
     const float dt = static_cast<float>(std::clamp(now - last_, 0.0, 0.1));
     last_ = now;
+    if (rebuild_) rebuild_ = false, buildMenus(), notify("SPOONER-VI is on for this build. Try one thing at a time");
     keys(now);
     things.sweep();
     skin.tick();
@@ -88,7 +124,7 @@ void App::frame() {
 }
 
 void App::stop() {
-    if (owner_) ::inputOwnerPop(owner_), owner_ = 0;
+    if (owner_) host().inputOwnerPop(owner_), owner_ = 0;
     for (auto& m : modules) m->unload(*this);
     fly.stop();
     skin.restore();
@@ -102,7 +138,7 @@ void App::input(DWORD vk, bool up, bool wasDown) {
     if (presses_.size() < 256) presses_.push_back({static_cast<int>(vk), up, wasDown});
 }
 
-static Chord chordOf(int vk) { return {vk, ::keyIsDown(VK_CONTROL) != FALSE, ::keyIsDown(VK_SHIFT) != FALSE, ::keyIsDown(VK_MENU) != FALSE}; }
+static Chord chordOf(int vk) { return {vk, host().keyIsDown(VK_CONTROL) != FALSE, host().keyIsDown(VK_SHIFT) != FALSE, host().keyIsDown(VK_MENU) != FALSE}; }
 
 bool App::isMenuKey(int k, int vk) const {
     if (settings.keys[k].vk == vk) return true;
@@ -132,7 +168,7 @@ void App::press(int vk) {
             if (vk == VK_NEXT) return menu.nav(Nav::PageDown);
             if (vk == settings.keys[KeyBind].vk) return menu.startBind();
         }
-        if (vk == 'V' && ::keyIsDown(VK_CONTROL) && OpenClipboard(nullptr)) {
+        if (vk == 'V' && host().keyIsDown(VK_CONTROL) && OpenClipboard(nullptr)) {
             if (HANDLE h = GetClipboardData(CF_UNICODETEXT))
                 if (const auto* w = static_cast<const wchar_t*>(GlobalLock(h))) {
                     const std::string t = trim(narrow(std::wstring_view(w, wcsnlen(w, 200))));
@@ -143,7 +179,7 @@ void App::press(int vk) {
             return;
         }
         char utf8[16] = {};
-        if (const int n = ::keyToText(static_cast<DWORD>(vk), utf8, sizeof utf8); n > 0 && n < static_cast<int>(sizeof utf8)) menu.type(utf8);
+        if (const int n = host().keyToText(static_cast<DWORD>(vk), utf8, sizeof utf8); n > 0 && n < static_cast<int>(sizeof utf8)) menu.type(utf8);
         return;
     }
     if (chordOf(vk) == settings.keys[KeyOpen]) return menu.setOpen(!menu.isOpen());
@@ -170,17 +206,17 @@ void App::keys(double now) {
         held_ = repeats ? p.vk : 0;
         repeatAt_ = now + 0.35;
     }
-    if (held_ && !::keyIsDown(held_)) held_ = 0;
+    if (held_ && !host().keyIsDown(held_)) held_ = 0;
     if (held_ && now >= repeatAt_) repeatAt_ = now + 0.045, press(held_);
 
     // The menu's keys are kept from the game while it is open; typing keeps the whole keyboard.
-    if (menu.isOpen() && !owner_) owner_ = ::inputOwnerPush(game::module, "SPOONER-VI", 0);
-    if (!menu.isOpen() && owner_) ::inputOwnerPop(owner_), owner_ = 0;
-    if (!menu.isOpen()) return ::blockGameKey(settings.keys[KeyOpen].vk);
-    if (menu.typing() || menu.binding()) return ::blockGameInput(VH_BLOCK_KEYBOARD);
-    for (const Chord& c : settings.keys) ::blockGameKey(c.vk);
+    if (menu.isOpen() && !owner_) owner_ = host().inputOwnerPush("SPOONER-VI", 0);
+    if (!menu.isOpen() && owner_) host().inputOwnerPop(owner_), owner_ = 0;
+    if (!menu.isOpen()) return host().blockGameKey(settings.keys[KeyOpen].vk);
+    if (menu.typing() || menu.binding()) return host().blockGameInput(BlockKeyboard);
+    for (const Chord& c : settings.keys) host().blockGameKey(c.vk);
     if (settings.numpad)
-        for (int vk : {VK_NUMPAD8, VK_NUMPAD2, VK_NUMPAD4, VK_NUMPAD6, VK_NUMPAD5, VK_NUMPAD0}) ::blockGameKey(vk);
+        for (int vk : {VK_NUMPAD8, VK_NUMPAD2, VK_NUMPAD4, VK_NUMPAD6, VK_NUMPAD5, VK_NUMPAD0}) host().blockGameKey(vk);
 }
 
 // ---- Lists ---------------------------------------------------------------------------------------------------------
@@ -195,7 +231,7 @@ std::string App::modelName(Kind, uint64_t key) const {
     return it == names_.end() ? hex(key, 16) : std::string(it->second);
 }
 
-void App::entryItem(std::vector<Item>& out, const Entry& e, const std::string& pick, const std::function<void(const Entry&)>& use, const std::string& help) {
+void App::entryItem(std::vector<Item>& out, const Entry& e, const std::string& pick, const std::function<void(const Entry&)>& use, const std::string& help, Cap need) {
     Item i;
     i.kind = Item::Kind::Action;
     i.id = pick + ":" + std::string(e.name);
@@ -204,33 +240,34 @@ void App::entryItem(std::vector<Item>& out, const Entry& e, const std::string& p
     i.run = [&e, use] { use(e); };
     i.side = [this, id = i.id] { settings.star(id), saveSettings(); };
     i.detail = [this, id = i.id] { return settings.starred(id) ? std::string("\xE2\x98\x85") : std::string(); };
+    if (need != Cap::Count) i.blocked = [need] { return compat().why(need); };
     out.push_back(std::move(i));
 }
 
-PageRef App::list(const std::string& title, const Catalog& c, const std::string& pick, std::function<void(const Entry&)> use, const std::string& help) {
+PageRef App::list(const std::string& title, const Catalog& c, const std::string& pick, std::function<void(const Entry&)> use, const std::string& help, Cap need) {
     const std::string tip = (help.empty() ? "" : help + ". ") + "Left or Right stars it";
-    auto find = [this, &c, pick, use, tip](const std::string& q, std::vector<Item>& out) {
-        for (const Entry* e : c.search(q, 100)) entryItem(out, *e, pick, use, tip);
+    auto find = [this, &c, pick, use, tip, need](const std::string& q, std::vector<Item>& out) {
+        for (const Entry* e : c.search(q, 100)) entryItem(out, *e, pick, use, tip, need);
     };
-    auto groupPage = [this, &c, pick, use, tip, find](size_t g) {
-        auto p = Page::live(std::string(c.groups()[g].title), [this, &c, pick, use, tip, g](Page& page) {
+    auto groupPage = [this, &c, pick, use, tip, find, need](size_t g) {
+        auto p = Page::live(std::string(c.groups()[g].title), [this, &c, pick, use, tip, g, need](Page& page) {
             page.items.clear();
             const Group& gr = c.groups()[g];
-            for (size_t i = gr.first; i < gr.first + gr.count; i++) entryItem(page.items, c.entries()[i], pick, use, tip);
+            for (size_t i = gr.first; i < gr.first + gr.count; i++) entryItem(page.items, c.entries()[i], pick, use, tip, need);
         });
         return p;
     };
     auto addGroup = [&c, groupPage](Page& page, size_t g) {
         page.link(std::string(c.groups()[g].title), [groupPage, g] { return groupPage(g); }).note([&c, g] { return format("%zu", c.groups()[g].count); });
     };
-    auto p = Page::live(title, [this, &c, pick, use, tip, addGroup, find](Page& page) {
+    auto p = Page::live(title, [this, &c, pick, use, tip, addGroup, find, need](Page& page) {
         page.items.clear();
-        page.link("\xE2\x98\x85  Starred", Page::live("Starred", [this, &c, pick, use, tip](Page& s) {
+        page.link("\xE2\x98\x85  Starred", Page::live("Starred", [this, &c, pick, use, tip, need](Page& s) {
             s.empty = "Press Left or Right on a name to star it";
             s.items.clear();
             for (const std::string& id : settings.favourites)
                 if (id.rfind(pick + ":", 0) == 0)
-                    if (const Entry* e = c.find(id.substr(pick.size() + 1))) entryItem(s.items, *e, pick, use, tip);
+                    if (const Entry* e = c.find(id.substr(pick.size() + 1))) entryItem(s.items, *e, pick, use, tip, need);
         }));
         std::string_view shelf;
         for (size_t g = 0; g < c.groups().size(); g++) {
@@ -254,15 +291,17 @@ PageRef App::list(const std::string& title, const Catalog& c, const std::string&
     return p;
 }
 
-void App::offer(const Catalog& c, const std::string& pick, const std::string& what, std::function<void(const Entry&)> use) {
-    menu.addResolver(pick, [&c, use](const std::string& name) {
+void App::offer(const Catalog& c, const std::string& pick, const std::string& what, std::function<void(const Entry&)> use, Cap need) {
+    menu.addResolver(pick, [this, &c, use, need](const std::string& name) {
         const Entry* e = c.find(name);
-        if (e) use(*e);
+        const std::string no = need == Cap::Count ? "" : compat().why(need);
+        if (e && !no.empty()) notify(no);
+        else if (e) use(*e);
         return e != nullptr;
     });
-    menu.addProvider([this, &c, pick, what, use](const std::string& q, std::vector<Item>& out) {
+    menu.addProvider([this, &c, pick, what, use, need](const std::string& q, std::vector<Item>& out) {
         for (const Entry* e : c.search(q, 25)) {
-            entryItem(out, *e, pick, use, what + ". Left or Right stars it");
+            entryItem(out, *e, pick, use, what + ". Left or Right stars it", need);
             out.back().detail = [what] { return what; };
         }
     });

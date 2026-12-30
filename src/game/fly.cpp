@@ -28,13 +28,13 @@ void Fly::tick(float dt, bool keysFree) {
         ENTITY::FREEZE_ENTITY_POSITION(e, TRUE);
     }
     if (!keysFree) return;
-    for (int vk : std::initializer_list<int>{'W', 'A', 'S', 'D', VK_SPACE, VK_CONTROL, VK_SHIFT}) ::blockGameKey(vk);
-    auto key = [](int vk) { return ::keyIsDown(vk) ? 1.f : 0.f; };
+    for (int vk : std::initializer_list<int>{'W', 'A', 'S', 'D', VK_SPACE, VK_CONTROL, VK_SHIFT}) host().blockGameKey(vk);
+    auto key = [](int vk) { return host().keyIsDown(vk) ? 1.f : 0.f; };
     const float f = key('W') - key('S'), r = key('D') - key('A'), u = key(VK_SPACE) - key(VK_CONTROL);
     if (f == 0 && r == 0 && u == 0) return;
     const game::Camera c = game::camera();
     const Vec3 look = lookDirection(c.rot), side{std::cos(c.rot.z), std::sin(c.rot.z), 0};
-    const float step = speed * (::keyIsDown(VK_SHIFT) ? 4.f : 1.f) * dt;
+    const float step = speed * (host().keyIsDown(VK_SHIFT) ? 4.f : 1.f) * dt;
     game::setPosition(e, game::position(e) + (look * f + side * r + Vec3{0, 0, u}) * step);
     game::setHeading(e, toDeg(c.rot.z));
 }

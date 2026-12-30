@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -77,6 +78,14 @@ struct State {
     std::map<int, int> menuUsed;            // items of the pretend plugin page used, with their value
 };
 
+// What this host says of itself and lacks. HOOK 0 is 0.38.0, or the version in the environment's SIM_HOOK. Which calls it exports is chosen when it is linked (scripts\test.ps1).
+struct Config {
+    uint32_t hook = 0, game = 1794606036;
+    std::string build = "simulator", layer = "simulator";
+    std::map<std::string, int> feature;     // getHookFeature's answers; "" is the one for all others, else 1. 0 also refuses
+    std::set<std::string> noNatives;        // natives this game does not have
+};
+SIM_API Config& config();                   // reset() leaves it as it is
 SIM_API State& state();
 SIM_API bool load(const wchar_t* asi);      // loads the plugin as ViceHook would
 SIM_API void tick();                        // one frame: every script runs until it waits
@@ -84,5 +93,10 @@ SIM_API void key(int vk, bool down);        // as the keyboard handler gets it
 SIM_API void unload();                      // a plugin reload: unload handlers, then the DLL goes
 SIM_API void reset();                       // a new world with only the player in it
 SIM_API Entity add(int kind, uint64_t model, Vector3 pos);  // something of the game's own
+
+// For tests in which another host runs the plugin and only the world is this one (tests\hosts).
+SIM_API void eachNative(void (*f)(uint64_t id, const char* name, void* user), void* user);
+SIM_API void callNative(uint64_t id, const uint64_t* args, int n, uint64_t result[4]);
+SIM_API Entity spawn(int kind, uint64_t model, Vector3 pos, float heading);
 
 }  // namespace sim

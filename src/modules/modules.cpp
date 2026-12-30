@@ -10,4 +10,9 @@ std::vector<std::unique_ptr<Module>> makeModules() {
         m.push_back(make());
     return m;
 }
+std::vector<std::unique_ptr<Module>> makeSettingsOnly() {
+    std::vector<std::unique_ptr<Module>> m;
+    m.push_back(makeSettings());
+    return m;
+}
 }  // namespace sv

@@ -1,4 +1,4 @@
-// The Canvas over ViceHook's overlay.
+// The Canvas over the host's overlay. Where it has no rounded shapes, fonts or blur, plain ones: the menu stays usable.
 #pragma once
 #include "ui/canvas.h"
 
@@ -21,6 +21,7 @@ private:
     float aspect_ = 16.f / 9.f;
     unsigned long long measured_ = 0;
     int fonts_[3] = {-1, -1, -1};
+    bool asked_ = false, shapes_ = true, clips_ = true, ownFonts_ = true, measures_ = true, blurs_ = true;
 };
 
 }  // namespace sv

@@ -25,7 +25,7 @@ class Teleport : public Module {
             const double until = seconds() + 15;
             bool ready = false;
             while (seconds() < until && exists(e) && !app.jobs.stopping()) {
-                scriptWait(100);
+                host().wait(100);
                 if ((ready = ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(e) != FALSE)) break;
             }
             if (!exists(e)) return;
@@ -34,7 +34,7 @@ class Teleport : public Module {
             if (findGround && ready)
                 for (int i = 0; i < 20 && !found; i++) {
                     if (const auto z = groundUnder({to.x, to.y, 900.f}, e, 1000.f)) land.z = *z, found = true;
-                    else scriptWait(100);
+                    else host().wait(100);
                 }
             if (found) teleport(e, land);
             else setPosition(e, from), app.notify("The ground there did not load: you are back where you were");

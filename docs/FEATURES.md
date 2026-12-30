@@ -1,6 +1,6 @@
 # What works, and what can't
 
-SPOONER-VI has **not been run in GTA VI yet**. This page says what each part is built on, so you know what to expect.
+SPOONER-VI has **not been run in GTA VI yet**. This page says what each part is built on, so you know what to expect. What your runtime and its plugin host add to that: [COMPATIBILITY.md](COMPATIBILITY.md), and **Settings > Compatibility** in the menu.
 
 - **A**: built on a ViceHook function or native that others have seen work in the game. Most likely works.
 - **B**: built on a native whose name fits the game's code, but that nobody is known to have checked in the game. Should work; some may do nothing or something else.
@@ -66,7 +66,7 @@ The mod's own part of all of these (menus, saves, scenes, moving, attaching) is 
 
 | Feature | | |
 |---|---|---|
-| Gravity | A | 1.6 to 9.8 only |
+| Gravity | A | 1.6 to 9.8 only. Not with VISE |
 | Clock, weather, screen looks | A | |
 | Slow motion, stop the clock, rain, wind, lightning, waves | B | |
 | Traffic, people, no police, no trains, no boats | B | |

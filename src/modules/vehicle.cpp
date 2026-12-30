@@ -44,8 +44,8 @@ class VehicleMenu : public Module {
 
     void build(App& app, Page& page) override {
         auto pick = [this, &app](const Entry& e) { spawn(app, e); };
-        page.link("Spawn a vehicle", app.list("Spawn a vehicle", app.vehicles, "vehicle.spawn", pick));
-        app.offer(app.vehicles, "vehicle.spawn", "Spawn vehicle", pick);
+        page.link("Spawn a vehicle", app.list("Spawn a vehicle", app.vehicles, "vehicle.spawn", pick, "", Cap::SpawnVehicles));
+        app.offer(app.vehicles, "vehicle.spawn", "Spawn vehicle", pick, Cap::SpawnVehicles);
 
         auto how = Page::make("Spawn settings");
         how->toggle("vehicle.enter", "Get in", &enter_);
@@ -158,7 +158,7 @@ class VehicleMenu : public Module {
         if (fly_) {
             flying_ = v;
             VEHICLE::SET_VEHICLE_GRAVITY(v, FALSE);
-            const float speed = ::keyIsDown('W') ? (::keyIsDown(VK_SHIFT) ? 90.f : 40.f) : ::keyIsDown('S') ? -15.f : 0.f;
+            const float speed = host().keyIsDown('W') ? (host().keyIsDown(VK_SHIFT) ? 90.f : 40.f) : host().keyIsDown('S') ? -15.f : 0.f;
             ENTITY::SET_ENTITY_VELOCITY(v, out(lookDirection(camera().rot) * speed));
         }
         const double now = seconds();

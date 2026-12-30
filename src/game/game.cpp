@@ -4,8 +4,6 @@
 
 namespace sv::game {
 
-HMODULE module;
-
 Ped me() { return PLAYER::PLAYER_PED_ID(); }
 Vehicle myVehicle() {
     const Ped p = me();
@@ -30,22 +28,22 @@ Vec3 ahead(Entity e, float forward, float up, float right) {
 void teleport(Entity e, const Vec3& at) { ENTITY::SET_ENTITY_COORDS(e, out(at), FALSE, FALSE, FALSE, FALSE, -1.f); }
 
 // natives.h gives GET_ENTITY_MODEL a 32-bit result, but it is the 64-bit model key the spawn calls take.
-uint64_t modelOf(Entity e) { return vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, e); }
+uint64_t modelOf(Entity e) { return native::call<uint64_t>(0x6DEF2C9A2589560Cull, e); }
 
 Camera camera() { return {in(CAM::GET_GAMEPLAY_CAM_COORD()), in(CAM::GET_GAMEPLAY_CAM_ROT(2))}; }
 
 Aim aim(float reach, Entity ignore) {
     const Camera c = camera();
-    const ::Vector3 from = out(c.pos), to = out(c.pos + lookDirection(c.rot) * reach);
-    VhRayHit hit{};
-    if (::raycast(&from, &to, VH_RAY_ALL, ignore, VH_RAY_THROUGH_GLASS, &hit) != 1) return {false, in(to), {}};
+    const Vector3 from = out(c.pos), to = out(c.pos + lookDirection(c.rot) * reach);
+    RayHit hit{};
+    if (host().raycast(&from, &to, RayAll, ignore, RayThroughGlass, &hit) != 1) return {false, in(to), {}};
     return {true, in(hit.pos), hit.entity};
 }
 
 std::optional<float> groundUnder(const Vec3& at, Entity ignore, float reach) {
-    const ::Vector3 from = out({at.x, at.y, at.z + 1.f}), to = out({at.x, at.y, at.z - reach});
-    VhRayHit hit{};
-    if (::raycast(&from, &to, VH_RAY_ALL, ignore, VH_RAY_THROUGH_GLASS, &hit) != 1) return {};
+    const Vector3 from = out({at.x, at.y, at.z + 1.f}), to = out({at.x, at.y, at.z - reach});
+    RayHit hit{};
+    if (host().raycast(&from, &to, RayAll, ignore, RayThroughGlass, &hit) != 1) return {};
     return hit.pos.z;
 }
 
@@ -72,17 +70,17 @@ void heal(Ped p) {
 }
 
 static Entity nearest(int kind, float radius, Entity except) {
-    const ::Vector3 at = out(position(me()));
+    const Vector3 at = out(position(me()));
     Entity found[4];
-    const int n = ::worldGetNear(kind, &at, radius, found, 4);
+    const int n = host().worldGetNear(kind, &at, radius, found, 4);
     for (int i = 0; i < n && i < 4; i++)
         if (found[i] != except) return found[i];
     return {};
 }
-Vehicle nearestVehicle(float radius, Entity except) { return nearest(VH_WORLD_VEHICLES, radius, except); }
-Ped nearestPed(float radius) { return nearest(VH_WORLD_PEDS, radius, me()); }
+Vehicle nearestVehicle(float radius, Entity except) { return nearest(NearVehicles, radius, except); }
+Ped nearestPed(float radius) { return nearest(NearPeds, radius, me()); }
 
-void notify(const std::string& text) { ::showNotification(text.c_str()); }
-void log(const std::string& text) { ::logLine(("[SPOONER-VI] " + text).c_str()); }
+void notify(const std::string& text) { host().showNotification(text.c_str()); }
+void log(const std::string& text) { host().logLine(("[SPOONER-VI] " + text).c_str()); }
 
 }  // namespace sv::game

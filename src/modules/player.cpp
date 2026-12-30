@@ -81,7 +81,7 @@ class Player : public Module {
                 });
             });
         };
-        looks->link("Change model", app.list("Change model", app.peds, "player.model", wear))
+        looks->link("Change model", app.list("Change model", app.peds, "player.model", wear, "", Cap::ChangeModel))
             .tip("Play as another ped. Your own character waits, and saving is off until you change back");
         looks->action("player.ownmodel", "Back to my own character", [&app] {
             app.notify(app.skin.restore() ? "You are yourself again" : "The game would not switch you back yet");

@@ -40,8 +40,9 @@ class SceneBuilder : public Module {
         if (here) moveScene(s, app.spawnPoint(8.f), heading(mover()));
         name_ = name;
         app.jobs.add("Loading " + name, [this, &app, s = std::move(s), name] {
-            if (clear_) app.things.removeAll(), scriptWait(0);
-            if (world_ && s.world) app.world.apply(*s.world);
+            if (clear_) app.things.removeAll(), host().wait(0);
+            if (world_ && s.world)
+                if (const std::string no = app.world.apply(*s.world); !no.empty()) app.notify("Not possible here: " + no);
             std::string first;
             const int of = static_cast<int>(s.things.size());
             const int came = app.things.spawnAll(s.things, [&](int n, int all) {

@@ -144,6 +144,12 @@ Checked in game: 18 Â· Name fits the code: 95 Â· Name inferred: 11 Â· Thir
 | `WEAPON::SET_CURRENT_PED_WEAPON` | `0xAB6883F352096D4D` | Name fits the code (`corroborated`) |
 | `WEAPON::SET_PED_INFINITE_AMMO_CLIP` | `0x494358BE0455E1F9` | Name fits the code (`corroborated`) |
 
-## ViceHook exports (64)
+## ViceHook exports it can't do without (16)
 
-`addVehiclePart`, `autosaveRunning`, `blockGameInput`, `blockGameKey`, `clipBegin`, `clipEnd`, `createFont`, `drawBlur`, `drawGradient`, `drawRect`, `drawTextFont`, `entityOwnerSet`, `getGameBuildName`, `getGameVersion`, `getHookFeature`, `getHookVersion`, `getLayerName`, `getMouseState`, `getTextWidthFont`, `getVehicleParts`, `giveWeapon`, `gravityGet`, `gravityReset`, `gravitySet`, `holdGameSaves`, `holdPauseSave`, `inputOwnerPop`, `inputOwnerPush`, `keyIsDown`, `keyToText`, `logLine`, `menuItemInfo`, `menuItemUse`, `menuPageInfo`, `menuPageList`, `outfitApply`, `outfitRelease`, `outfitSave`, `pedAmmo`, `pedAmmoSet`, `pedBody`, `pedBodySet`, `pedWorn`, `pedWornEquip`, `pedWornKeys`, `pedWornRemove`, `raycast`, `removeVehiclePart`, `scriptSpawnCount`, `showNotification`, `spawnObject`, `spawnPed`, `spawnVehicle`, `timecycleClear`, `timecycleSet`, `vehicleHandlingGet`, `vehicleHandlingReset`, `vehicleHandlingSet`, `vehicleModFits`, `vehiclePaintNearest`, `vehiclePlateGet`, `vehiclePlateSet`, `worldGetNear`, `worldToScreen`
+`drawRect`, `getGameVersion`, `getHookVersion`, `keyboardHandlerRegister`, `keyboardHandlerUnregister`, `logLine`, `nativeCall`, `nativeExists`, `nativeInit`, `nativePush64`, `scriptRegister`, `scriptRegisterAdditionalThread`, `scriptUnregister`, `scriptWait`, `showNotification`, `unloadHandlerRegister`
+
+## ViceHook exports it looks for (57)
+
+Looked up when the plugin runs. Without one, the options that need it say so and the rest works.
+
+`addVehiclePart`, `autosaveRunning`, `blockGameInput`, `blockGameKey`, `clipBegin`, `clipEnd`, `createFont`, `drawBlur`, `drawGradient`, `drawText`, `drawTextFont`, `entityOwnerSet`, `getMouseState`, `getTextWidthFont`, `getVehicleParts`, `giveWeapon`, `gravityGet`, `gravityReset`, `gravitySet`, `holdGameSaves`, `holdPauseSave`, `inputOwnerPop`, `inputOwnerPush`, `keyIsDown`, `keyToText`, `menuItemInfo`, `menuItemUse`, `menuPageInfo`, `menuPageList`, `outfitApply`, `outfitRelease`, `outfitSave`, `pedAmmo`, `pedAmmoSet`, `pedBody`, `pedBodySet`, `pedWorn`, `pedWornEquip`, `pedWornKeys`, `pedWornRemove`, `raycast`, `removeVehiclePart`, `scriptSpawnCount`, `spawnObject`, `spawnPed`, `spawnVehicle`, `timecycleClear`, `timecycleSet`, `vehicleHandlingGet`, `vehicleHandlingReset`, `vehicleHandlingSet`, `vehicleModFits`, `vehiclePaintNearest`, `vehiclePlateGet`, `vehiclePlateSet`, `worldGetNear`, `worldToScreen`

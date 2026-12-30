@@ -12,6 +12,7 @@
 #include <fstream>
 #include <regex>
 #include <sstream>
+#include <tuple>
 
 #include "../check.h"
 #include "core/hash.h"
@@ -28,24 +29,27 @@ using sv::Vec3;
 
 namespace {
 fs::path g_mods, g_src, g_shots;
+int g_open = VK_F3;  // the key that opens the menu here
 
 sim::State& S() { return sim::state(); }
 Vec3 v3(const Vector3& v) { return {v.x, v.y, v.z}; }
 
+bool hostHas(const char* call) { return GetProcAddress(GetModuleHandleW(L"ViceHook.dll"), call) != nullptr; }
+
 struct Game {
-    explicit Game(const std::string& settings = "") {
+    explicit Game(const std::string& settings = "", bool ready = true) {
         const fs::path data = g_mods / "SpoonerVI";
         for (const char* d : {"saves", "exports", "imports"}) fs::remove_all(data / d);
         fs::remove(data / "settings.json"), fs::remove(data / "settings.broken.json");
         if (!settings.empty()) std::ofstream(data / "settings.json", std::ios::binary) << settings;
         sim::reset();
-        start();
+        start(ready);
     }
     ~Game() { stop(); }
-    void start() {
+    void start(bool ready = true) {
         CHECK(sim::load((g_mods / "SpoonerVI.asi").c_str()));
         ticks(3);
-        CHECK(logged("ready:"));
+        CHECK(logged("ready:") == ready);
         CHECK_MSG(!logged("problem:"), logged("problem:") ? "a problem was logged" : "");
         up = true;
     }
@@ -85,7 +89,7 @@ struct Game {
 
     void root() {
         for (int i = 0; i < 20 && open(); i++) key(VK_ESCAPE), key(VK_BACK);
-        key(VK_F3);
+        key(g_open);
         CHECK(open());
     }
     // Finds LABEL on the page that is open and selects it.
@@ -192,7 +196,8 @@ TEST("start: ready, opens with F3, has all fifteen menus") {
     CHECK(!g.open());
 }
 
-TEST("smoke: every option with an id runs, on foot and in a car") {
+// Runs every option with an id, on foot, in a car, and once more. The plugin may refuse, not misuse the game.
+void smoke(bool whole = true) {
     // The ids as the source has them; each gets a hotkey, as a player could give it.
     std::vector<std::string> ids;
     const std::regex re("(?:action|toggle|choice|slider|number|input)\\(\"([a-z]+\\.[a-z.]+)\"");
@@ -216,7 +221,7 @@ TEST("smoke: every option with an id runs, on foot and in a car") {
         chords.push_back(c), keys.set(ids[i], c.text());
     }
     Game g(Json::object().set("hotkeys", keys).dump());
-    for (int round = 0; round < 3; round++) {  // on foot, in a car, and every toggle back
+    for (int round = 0; round < (whole ? 3 : 2); round++) {  // on foot, in a car, and every toggle back
         if (round == 1) {
             const Entity car = sim::add(VH_WORLD_VEHICLES, sv::modelKey("banshee"), {103, 200, 0});
             g.me().car = car, g.me().seat = -1;
@@ -241,6 +246,7 @@ TEST("smoke: every option with an id runs, on foot and in a car") {
     g.go({});
     g.stop();
 }
+TEST("smoke: every option with an id runs, on foot and in a car") { smoke(); }
 
 TEST("player: heal, god mode, wanted level, invisible") {
     Game g;
@@ -381,7 +387,8 @@ TEST("scene: built, saved, cleared, loaded: everything is where it was") {
     g.go({"Object Spooner", "selected"}), g.pick("attach it to"), g.pick("my vehicle"), g.ticks(30);
     g.root(), g.pick("Ped"), g.pick("spawn a ped"), g.pick("a"), g.ticks(30);
     g.go({"World"}), g.ask("gravity", "3");
-    CHECK_NEAR(S().gravity, 3, 0.01);
+    const float gravity = hostHas("gravitySet") ? 3.f : 9.8f;  // VISE's bridge has no gravity
+    CHECK_NEAR(S().gravity, gravity, 0.01);
     S().hour = 22, S().minute = 30;
     const auto where = [&](int kind) { const sim::Thing& t = *g.ours(kind)[0]; return v3(t.pos); };
     if (!CHECK_MSG(g.ours().size() == 3, std::to_string(g.ours().size()) + g.toasts())) return;
@@ -404,7 +411,7 @@ TEST("scene: built, saved, cleared, loaded: everything is where it was") {
     const sim::Thing& o = *g.ours(VH_WORLD_OBJECTS)[0];
     CHECK(o.on == g.ours(VH_WORLD_VEHICLES)[0]->handle);
     CHECK_NEAR((v3(o.off) - off).length(), 0, 0.02);
-    CHECK(S().hour == 22 && std::fabs(S().gravity - 3) < 0.01f);
+    CHECK(S().hour == 22 && std::fabs(S().gravity - gravity) < 0.01f);
     // Again, here: the old ones go, and it comes round the player.
     g.go({"Scene Builder", "my scenes", "my scene", "load it in front of me"}), g.ticks(120);
     CHECK_MSG(g.ours().size() == 3, std::to_string(g.ours().size()));
@@ -513,6 +520,145 @@ TEST("plugins: another plugin's page works in this menu") {
     CHECK(S().menuUsed[1] == 1 && S().menuUsed[2] == 1);
 }
 
+// ---- Other hosts and other games -----------------------------------------------------------------------------------
+
+struct Configured {
+    explicit Configured(sim::Config c) { sim::config() = std::move(c); }
+    ~Configured() { sim::config() = {}; }
+};
+
+// Run with the stand-in that exports nothing but what the plugin imports.
+TEST("bare: a host with nothing but the oldest calls: no fault, and it is told") {
+    CHECK(!hostHas("spawnVehicle"));
+    Game g("", false);
+    CHECK(g.logged("Gravity: ViceHook 0.38.0 does not have this") && g.toast("can't show the menu"));
+    for (int vk = VK_BACK; vk < VK_OEM_CLEAR; vk++) g.key(vk);
+    g.ticks(200);
+    CHECK(!g.logged("error in a frame"));
+}
+
+// Run with the stand-in that has the calls and the version of VISE's ViceHook bridge.
+TEST("vise034: without the newest calls only what needs them is off") {
+    Game g;
+    CHECK(g.logged("0.34.0") && g.logged("Gravity: ViceHook 0.34.0 does not have this"));
+    g.go({"World", "gravity"}), g.key(VK_RIGHT);
+    CHECK(S().gravity == 9.8f && g.toast("does not have this"));
+    g.go({"banshee"}), g.ticks(20);
+    CHECK(g.ours(VH_WORLD_VEHICLES).size() == 1);
+}
+
+TEST("compat: a host that says no feature works here: everything runs or says why") {
+    Configured c({.feature = {{"", 0}}});
+    {
+        Game g;
+        g.go({"World", "gravity"}), g.key(VK_RIGHT);
+        CHECK(S().gravity == 9.8f);
+        g.go({"banshee"});
+        CHECK_MSG(g.toast("Not available on this version of the game") && g.ours().empty(), g.toasts());
+        g.go({"Settings", "compatibility"});
+        CHECK(g.shows("Spawning objects") && g.shows("off"));
+    }
+    smoke(false);
+}
+
+TEST("compat: a host that can't tell what works: everything is tried") {
+    Configured c({.feature = {{"", -1}}});
+    Game g;
+    g.go({"banshee"}), g.ticks(20);
+    CHECK(g.ours(VH_WORLD_VEHICLES).size() == 1);
+}
+
+TEST("compat: natives the game does not have are never called") {
+    sim::Config c;
+    for (const char* n : {"MISC::SET_TIME_SCALE", "PED::SET_PED_MOVE_RATE_OVERRIDE", "VEHICLE::SET_VEHICLE_FIXED", "CLOCK::SET_CLOCK_TIME", "MISC::SET_WEATHER_TYPE",
+                          "ENTITY::SET_ENTITY_ALPHA", "ENTITY::ATTACH_ENTITY_TO_ENTITY", "FIRE::ADD_EXPLOSION", "TASK::TASK_HANDS_UP", "PLAYER::SET_MAX_WANTED_LEVEL"})
+        c.noNatives.insert(n);
+    Configured with(c);
+    {
+        Game g;
+        CHECK(g.logged("natives this game does not have") && g.logged("CLOCK::SET_CLOCK_TIME"));
+        g.go({"Settings", "compatibility"});
+        CHECK(g.shows("Compatibility"));
+    }
+    smoke(false);  // the stand-in calls it an error when one of them is called
+}
+
+TEST("compat: an unknown build of the game is left alone until the player says so") {
+    Configured c({.game = 1800000000, .build = ""});
+    Game g("", false);
+    CHECK(g.logged("not one SPOONER-VI knows") && g.toast("does not know this version"));
+    const auto calls = S().calls.size();
+    g.key(g_open), g.settle();
+    CHECK(g.open() && g.shows("Unknown game build") && g.shows("Settings") && !g.shows("Player") && !g.shows("Vehicle"));
+    CHECK_MSG(S().calls.size() == calls && calls <= 2, std::to_string(S().calls.size()));  // it only looked for the player
+    g.pick("use it on this build"), g.settle();
+    CHECK(g.shows("Yes, go on"));
+    g.pick("yes, go on"), g.ticks(3), g.settle();
+    CHECK(g.shows("Player") && g.shows("Vehicle"));
+    CHECK(g.file("settings.json")["trustedBuilds"].items().size() == 1);
+    g.stop();
+    S().log.clear();
+    g.start();  // it is remembered
+}
+
+TEST("compat: another version of the game than the trusted one is held back again") {
+    Configured c({.game = 1900000000, .build = ""});
+    Game g(Json::object().set("trustedBuilds", [] { Json a = Json::array(); a.push(1800000000.0); return a; }()).dump(), false);
+    CHECK(g.logged("1900000000"));
+}
+
+TEST("compat: a second copy in the same game waits for the first") {
+    Game g;
+    const fs::path other = g_mods / "another";
+    fs::create_directories(other);
+    fs::copy_file(g_mods / "SpoonerVI.asi", other / "SpoonerVI.asi", fs::copy_options::overwrite_existing);
+    const HMODULE second = LoadLibraryW((other / "SpoonerVI.asi").c_str());
+    CHECK(second);
+    g.ticks(60);
+    CHECK(g.logged("another copy of SPOONER-VI is running"));
+    CHECK(std::count_if(S().log.begin(), S().log.end(), [](const auto& t) { return t.find("ready:") != std::string::npos; }) == 1);
+    g.key(g_open);
+    CHECK(g.open());
+    sim::unload();
+    FreeLibrary(second);
+    S().errors.clear();  // the stand-in knows one plugin: the second's key handler outlived its check
+    g.up = false;
+}
+
+// This program is started under the runtimes' names (scripts\test.ps1), as the plugin tells them apart by that.
+TEST("runtime: the plugin knows where it is and picks keys that are free") {
+    wchar_t path[MAX_PATH];
+    GetModuleFileNameW(nullptr, path, MAX_PATH);
+    const std::string program = sv::narrow(fs::path(path).filename().wstring());
+    const std::map<std::string, std::tuple<const char*, int, int>> expected = {
+        {"vodka.exe", {"(VODKA)", VK_F3, VK_F2}}, {"larp.exe", {"(larp (LarpCity", VK_F3, VK_F11}}, {"victory-nvidia.exe", {"(VIctory or a fork", VK_F11, VK_F6}},
+        {"suspect-native.exe", {"(VIctory Suspect)", VK_F3, VK_F2}}, {"tequila.exe", {"(Tequila)", VK_F3, VK_F2}}, {"darner.exe", {"(darner)", VK_F3, VK_F2}},
+        {"host.exe", {"does not know", VK_F3, VK_F2}}};
+    const auto it = expected.find(program);
+    CHECK_MSG(it != expected.end(), program);
+    if (it == expected.end()) return;
+    const auto& [name, open, bind] = it->second;
+    Game g;
+    CHECK_MSG(g.logged(name), name);
+    g.key(open);
+    CHECK(g.open());
+    g.key(open);
+    CHECK(!g.open());
+    const std::string key = sv::Chord{open}.text();
+    CHECK_MSG(g.toast(key + " opens it"), g.toasts());
+    g_open = open;
+    g.root(), g.pick("World"), g.key(bind);
+    CHECK(g.shows("hotkey") || g.shows("Press"));
+}
+
+TEST("runtime: a player's own keys stay, with a word about a clash") {
+    Configured c({.layer = "VIctory (or a fork)"});
+    Game g(R"({"keys":{"open":"F3"}})");
+    CHECK_MSG(g.toast("uses F3 too"), g.toasts());
+    g.key(VK_F3);
+    CHECK(g.open());
+}
+
 TEST("speed: a frame of the menu is a small part of the game's") {
     Game g;
     g.root(), g.pick("Object Spooner"), g.pick("spawn an object"), g.settle();
@@ -523,14 +669,15 @@ TEST("speed: a frame of the menu is a small part of the game's") {
     QueryPerformanceCounter(&b);
     const double ms = static_cast<double>(b.QuadPart - a.QuadPart) * 1000 / static_cast<double>(f.QuadPart) / 500;
     std::printf("    %.3f ms a frame\n", ms);
-    CHECK_MSG(ms < 1.0, std::to_string(ms));
+    const double slow = GetEnvironmentVariableA("GITHUB_ACTIONS", nullptr, 0) ? 5 : 1;  // a shared machine with a few cores
+    CHECK_MSG(ms < 1.0 * slow, std::to_string(ms));
     g.key(VK_TAB);
     QueryPerformanceCounter(&a);
     g.type("chair");
     QueryPerformanceCounter(&b);
     const double key = static_cast<double>(b.QuadPart - a.QuadPart) * 1000 / static_cast<double>(f.QuadPart) / 5;
     std::printf("    %.3f ms a key in search over 26,000 objects\n", key);
-    CHECK_MSG(key < 16, std::to_string(key));
+    CHECK_MSG(key < 16 * slow, std::to_string(key));
 }
 
 TEST("pictures: the menu as it is drawn") {
@@ -542,6 +689,7 @@ TEST("pictures: the menu as it is drawn") {
     g.go({"Object Spooner", "selected"}), g.settle(), g.picture("edit");
     g.root(), g.pick("Object Spooner"), g.pick("spawn an object"), g.settle(), g.picture("objects");
     g.go({"Settings", "diagnostics"}), g.settle(), g.picture("diagnostics");
+    g.go({"Settings", "compatibility"}), g.settle(), g.picture("compatibility");
 }
 
 int wmain(int argc, wchar_t** argv) {

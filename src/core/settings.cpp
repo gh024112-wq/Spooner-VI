@@ -30,11 +30,12 @@ void Settings::star(const std::string& id) {
 }
 
 Json Settings::toJson() const {
-    Json j = Json::object(), k = Json::object(), h = Json::object(), f = Json::array();
+    Json j = Json::object(), k = Json::object(), h = Json::object(), f = Json::array(), t = Json::array();
+    for (const uint32_t b : trustedBuilds) t.push(static_cast<double>(b));
     for (const std::string& id : favourites) f.push(id);
     for (int i = 0; i < kMenuKeys; i++) k.set(kKeys[i].id, keys[i].text());
     for (const auto& [id, c] : hotkeys) h.set(id, c.text());
-    j.set("version", 1).set("keys", std::move(k)).set("hotkeys", std::move(h)).set("favourites", std::move(f));
+    j.set("version", 1).set("keys", std::move(k)).set("hotkeys", std::move(h)).set("favourites", std::move(f)).set("trustedBuilds", std::move(t));
     j.set("accent", accent).set("scale", scale).set("rightSide", rightSide).set("opacity", opacity);
     j.set("animations", animations).set("confirmDelete", confirmDelete).set("showHints", showHints);
     j.set("numpad", numpad).set("metric", metric);
@@ -50,6 +51,9 @@ void Settings::read(const Json& j) {
     favourites.clear();
     for (const Json& v : j["favourites"].items())
         if (v.isString() && !starred(v.string())) favourites.push_back(v.string());
+    trustedBuilds.clear();
+    for (const Json& v : j["trustedBuilds"].items())
+        if (const double b = v.number(-1); b >= 0 && b <= 4294967295.0) trustedBuilds.push_back(static_cast<uint32_t>(b));
     accent = std::clamp(j["accent"].integer(accent), 0, 7);
     scale = std::clamp(j["scale"].real(scale), 0.7f, 1.6f);
     opacity = std::clamp(j["opacity"].real(opacity), 0.4f, 1.f);
