@@ -515,6 +515,7 @@ TEST("settings: a key is changed, kept, and a damaged file is set aside") {
 TEST("plugins: another plugin's page works in this menu") {
     Game g;
     g.go({"Settings", "plugins", "pretend plugin"});
+    g.settle();
     CHECK(g.shows("Read me"));
     g.pick("switch"), g.pick("pick");
     CHECK(S().menuUsed[1] == 1 && S().menuUsed[2] == 1);
@@ -556,6 +557,7 @@ TEST("compat: a host that says no feature works here: everything runs or says wh
         g.go({"banshee"});
         CHECK_MSG(g.toast("Not available on this version of the game") && g.ours().empty(), g.toasts());
         g.go({"Settings", "compatibility"});
+        g.settle();
         CHECK(g.shows("Spawning objects") && g.shows("off"));
     }
     smoke(false);
