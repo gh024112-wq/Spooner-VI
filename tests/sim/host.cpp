@@ -572,6 +572,18 @@ TEST("settings: putting them back gives keys this runtime leaves alone") {
     CHECK(g.file("settings.json")["keys"]["open"].string() == "F11");
 }
 
+TEST("settings: a damaged file gives keys this runtime leaves alone") {
+    Configured c({.layer = "VIctory (or a fork)"});
+    Game g;
+    g.stop();
+    std::ofstream(g_mods / "SpoonerVI/settings.json") << "{ broken";
+    sim::reset();
+    CHECK(sim::load((g_mods / "SpoonerVI.asi").c_str()));
+    g.ticks(5);
+    CHECK_MSG(g.toast("F11 opens it"), g.toasts());
+    sim::unload();
+}
+
 TEST("settings: a held key stops where it should") {
     Game g;
     auto hold = [&](int vk) {
