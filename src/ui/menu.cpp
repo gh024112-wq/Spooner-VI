@@ -123,6 +123,7 @@ void Menu::refresh() {
 
 void Menu::push(PageRef page) {
     if (!page) return;
+    setOpen(true);  // a hotkey's option can ask something or open a page while the menu is closed
     typing_ = Typing::None;
     stack_.push_back({std::move(page), 0});
     fill(stack_.back());

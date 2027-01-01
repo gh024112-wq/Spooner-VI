@@ -4,7 +4,7 @@
 
 1. **Your own copy of GTA VI**, build 1.0.2.1, already running on your PC through one of the [runtimes](COMPATIBILITY.md). SPOONER-VI has no game files and can't help you get them.
 2. **A plugin host**: ViceHook, VISE, or Keystone with VISE. One of them, not two.
-3. **SPOONER-VI-1.1.0.zip** (for Keystone, `SPOONER-VI-1.1.0-keystone.zip`), from this project's releases or [built by you](BUILDING.md).
+3. **The SPOONER-VI zip**, from [this project's releases](https://github.com/gh024112-wq/Spooner-VI/releases) or [built by you](BUILDING.md). The one in the releases is named `SPOONER-VI-v1.0.0.zip`, but the mod in it is version 1.1.0, and it has ViceHook 0.38.0 in its `ViceHook` folder. The zip for Keystone isn't in the releases: [build it](BUILDING.md).
 
 Watch out for copies: Vodka Continued's own page warns that `vodkacontinued.com` spreads password-stealing malware. Take each part only from its project's own page.
 
@@ -69,7 +69,7 @@ Start the story. "SPOONER-VI is ready. F3 opens it" shows when you have control 
 
 - **Nothing shows, the key does nothing.** Look in `ViceHook.log`, or `vise.log` with VISE. Lines from this mod have `[SPOONER-VI]` in them, and the first says which runtime, host and game build it found. No such line: the file is not in the folder the host loads from. "needs ViceHook ...": update ViceHook.
 - **The runtime's own log says `SpoonerVI.asi` failed with error 126.** Harmless when ViceHook is in the same folder: the runtime tried it before its host was there, and ViceHook loads it after. Without ViceHook, that is what is missing.
-- **Error 127.** The host is too old, or the plugin is SPOONER-VI 1.0.0 in VISE. Update.
+- **Error 127.** The host is too old, or the plugin is SPOONER-VI 1.0.0 in VISE. `SpoonerVI.manifest.ini` says which version you have. Update.
 - **"Unknown game build".** Your game isn't build 1.0.2.1. Only Settings opens. You can go on under Settings > Compatibility, at your own risk.
 - **"can't show the menu".** The host has no function to draw text. Update it.
 - **"catalog" or a `.tsv` in the message.** The folder `SpoonerVI\catalog` is missing or not whole. Copy it again.

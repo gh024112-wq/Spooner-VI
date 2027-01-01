@@ -202,6 +202,7 @@ bool Things::attach(int child, int parent, std::string& error) {
     }
     if (!c || !p || !ENTITY::IS_ENTITY_ATTACHED(c->e)) {
         if (c) c->d.attachedTo = 0;
+        if (c && exists(c->e)) applyFlags(*c);  // frozen again when it was
         return error = "the game did not attach it", false;
     }
     return true;

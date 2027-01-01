@@ -23,10 +23,10 @@ App::App(std::wstring dir)
 void App::start() {
     std::string text, error;
     const std::wstring path = folder + L"\\settings.json";
-    const bool settingsFile = GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
-    if (settingsFile) {
+    bool own = false;  // the player's settings were read
+    if (GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) {
         Json j;
-        if (readFile(path, text, error) && Json::parse(text, j, error)) settings.read(j);
+        if (readFile(path, text, error) && Json::parse(text, j, error)) settings.read(j), own = true;
         else {
             // A file that can't be read is kept: the player may have edited it by hand.
             MoveFileExW(path.c_str(), (folder + L"\\settings.broken.json").c_str(), MOVEFILE_REPLACE_EXISTING);
@@ -46,11 +46,7 @@ void App::start() {
     menu.settingsChanged = [this] { saveSettings(); };
     compat().start();
     game::log(compat().report());
-    if (!settingsFile) {
-        // The first start picks keys the runtime leaves alone. Later the keys are the player's: Settings only warns.
-        settings.keys[KeyOpen].vk = freeKey(compat().runtime, {VK_F3, VK_F11, VK_F6, VK_F4});
-        settings.keys[KeyBind].vk = freeKey(compat().runtime, {VK_F2, VK_F11, VK_F6, VK_F4}, settings.keys[KeyOpen].vk);
-    }
+    if (!own) pickKeys(settings);  // later the keys are the player's: Settings only warns
     buildMenus();
     for (const std::string& p : problems) game::log("problem: " + p);
     if (!problems.empty()) notify("SPOONER-VI: " + problems[0]);
@@ -63,6 +59,11 @@ void App::start() {
                      peds.entries().size(), props.entries().size()));
     notify("SPOONER-VI is ready. " + key + " opens it");
     if (takesKey(compat().runtime, settings.keys[KeyOpen].vk)) notify(std::string(compat().runtime->name) + " uses " + key + " too. Settings > Menu keys changes it");
+}
+
+void App::pickKeys(Settings& s) {
+    s.keys[KeyOpen].vk = freeKey(compat().runtime, {VK_F3, VK_F11, VK_F6, VK_F4});
+    s.keys[KeyBind].vk = freeKey(compat().runtime, {VK_F2, VK_F11, VK_F6, VK_F4}, s.keys[KeyOpen].vk);
 }
 
 bool App::held() const {
@@ -203,10 +204,12 @@ void App::keys(double now) {
         press(p.vk);
         bool repeats = menu.typing() && p.vk != VK_RETURN && p.vk != VK_ESCAPE;
         for (int k : {KeyUp, KeyDown, KeyLeft, KeyRight, KeyPageUp, KeyPageDown}) repeats |= menu.isOpen() && isMenuKey(k, p.vk);
-        held_ = repeats ? p.vk : 0;
+        held_ = repeats ? p.vk : 0, heldTyping_ = menu.typing();
         repeatAt_ = now + 0.35;
     }
     if (held_ && !host().keyIsDown(held_)) held_ = 0;
+    // A held key only repeats what it did: Backspace stops at an empty text, and no repeat becomes a hotkey.
+    if (held_ && (menu.binding() || menu.typing() != heldTyping_ || (held_ == VK_BACK && menu.typing() && menu.typed().empty()))) held_ = 0;
     if (held_ && now >= repeatAt_) repeatAt_ = now + 0.045, press(held_);
 
     // The menu's keys are kept from the game while it is open; typing keeps the whole keyboard.

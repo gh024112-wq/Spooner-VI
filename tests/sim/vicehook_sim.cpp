@@ -183,6 +183,7 @@ std::unordered_map<uint64_t, std::pair<const char*, Fn>>& table() {
             if (!get(to)) return error("attached to an entity that is gone");
             t.on = to, t.bone = a.i(), t.off = a.v(), t.offRot = a.v();
             if (g.attachInDegrees) t.offRot = v3(sv::toRad(v3(t.offRot)));
+            if (g.refuseAttach) t.on = {};
             a.rest(5);
         });
         on("ENTITY::DETACH_ENTITY", [](Args& a) { sim::Thing& t = a.t(); const sv::Transform w = placeOf(t); t.on = {}, t.pos = v3(w.pos), t.rot = v3(w.rot); a.rest(2); });

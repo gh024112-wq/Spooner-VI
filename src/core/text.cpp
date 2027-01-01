@@ -124,7 +124,7 @@ std::string safeFileName(std::string_view name) {
         if (u < 32 || u == 127) continue;
         r += std::string_view("<>:\"/\\|?*").find(c) != std::string_view::npos ? '-' : c;
     }
-    r = cutUtf8(trim(r), 80);
+    r = cutUtf8(trim(r), kMaxFileName);
     while (!r.empty() && (r.back() == '.' || r.back() == ' ')) r.pop_back();
     while (!r.empty() && r.front() == '.') r.erase(r.begin());
     if (r.find_first_not_of("- ") == std::string::npos) return {};

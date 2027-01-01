@@ -181,6 +181,11 @@ void Game::picture(const std::string& name) {
 }
 }  // namespace
 
+struct Configured {
+    explicit Configured(sim::Config c) { sim::config() = std::move(c); }
+    ~Configured() { sim::config() = {}; }
+};
+
 TEST("start: ready, opens with F3, has all fifteen menus") {
     Game g;
     CHECK(!g.open());
@@ -330,6 +335,44 @@ TEST("spooner: attached things keep their place, whichever way the game takes an
     }
 }
 
+TEST("spooner: a copied group is attached as the first one is") {
+    Game g;
+    const char *child = "prop_am_evac_chair_01a", *middle = "prop_am_tool_bench_01a";
+    for (const char* name : {child, middle, "banshee"}) g.root(), g.pick(name), g.ticks(20);
+    auto named = [&](const char* name) {
+        std::vector<sim::Thing*> r;
+        for (sim::Thing* t : g.ours()) if (t->model == sv::modelKey(name)) r.push_back(t);
+        return r;
+    };
+    if (!CHECK_MSG(named(child).size() == 1 && named(middle).size() == 1 && named("banshee").size() == 1, g.toasts())) return;
+    // The one that sits on the other was placed first.
+    const std::pair<const char*, const char*> pairs[] = {{child, middle}, {middle, "banshee"}};
+    for (const auto& [what, on] : pairs) {
+        g.go({"Object Spooner", "everything placed"}), g.pick(what), g.ask("group", "Set");
+        g.pick("attach it to"), g.pick(on), g.ticks(30);
+    }
+    const Entity car = named("banshee")[0]->handle;
+    if (!CHECK_MSG(named(child)[0]->on == named(middle)[0]->handle && named(middle)[0]->on == car, g.toasts())) return;
+    g.go({"Object Spooner", "groups", "Set", "duplicate"}), g.ticks(60);
+    if (!CHECK_MSG(named(child).size() == 2 && named(middle).size() == 2, g.toasts())) return;
+    for (const sim::Thing* t : named(middle)) CHECK(t->on == car);
+    CHECK(named(child)[0]->on != named(child)[1]->on);
+    for (const sim::Thing* t : named(child)) CHECK(t->on == named(middle)[0]->handle || t->on == named(middle)[1]->handle);
+}
+
+TEST("spooner: a frozen thing the game won't attach stays frozen") {
+    Game g;
+    g.root(), g.pick("prop_am_evac_chair_01a"), g.ticks(20), g.root(), g.pick("banshee"), g.ticks(20);
+    const auto placed = g.ours();
+    const auto it = std::ranges::find(placed, sv::modelKey("prop_am_evac_chair_01a"), &sim::Thing::model);
+    if (!CHECK(it != placed.end() && (*it)->frozen)) return;
+    const Entity chair = (*it)->handle;
+    S().refuseAttach = true;
+    g.go({"Object Spooner", "everything placed"}), g.pick("prop_am_evac_chair_01a"), g.pick("attach it to"), g.pick("banshee"), g.ticks(30);
+    const sim::Thing& t = S().things[chair.a];
+    CHECK_MSG(g.toast("did not attach") && t.frozen && !t.on.a, g.toasts());
+}
+
 TEST("spooner: build mode carries a thing with the camera") {
     Game g;
     g.root(), g.pick("prop_am_evac_chair_01a"), g.ticks(20);
@@ -378,6 +421,14 @@ TEST("outfit: saved, changed, worn again") {
     g.me().worn = {{9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 0xFF}};
     g.go({"Saved Outfits", "my outfits", "beach", "wear it"}), g.ticks(40);
     CHECK_MSG(std::is_permutation(mine.begin(), mine.end(), g.me().worn.begin(), g.me().worn.end()), g.toasts());
+}
+
+TEST("outfit: clothes that can't be read are not saved as an empty outfit") {
+    Configured c({.feature = {{"pedWornKeys", 0}}});
+    Game g;
+    g.root(), g.pick("Ped"), g.pick("spawn a ped"), g.pick("a"), g.ticks(30);
+    g.go({"Object Spooner", "selected"}), g.ask("save it as", "Mine");
+    CHECK_MSG(g.toast("can't be read") && !fs::exists(g_mods / "SpoonerVI/saves/outfits/Mine.json"), g.toasts());
 }
 
 TEST("scene: built, saved, cleared, loaded: everything is where it was") {
@@ -512,6 +563,39 @@ TEST("settings: a key is changed, kept, and a damaged file is set aside") {
     CHECK(S().errors.empty());
 }
 
+TEST("settings: putting them back gives keys this runtime leaves alone") {
+    Configured c({.layer = "VIctory (or a fork)"});
+    Game g(R"({"keys":{"open":"Home"}})");
+    g_open = VK_HOME;
+    g.go({"Settings", "put the settings back"}), g.pick("yes, put them back");
+    g_open = VK_F3;
+    CHECK(g.file("settings.json")["keys"]["open"].string() == "F11");
+}
+
+TEST("settings: a held key stops where it should") {
+    Game g;
+    auto hold = [&](int vk) {
+        sim::key(vk, true);
+        for (int i = 0; i < 60; i++) sim::tick(), Sleep(10);
+        sim::key(vk, false), sim::tick();
+    };
+    g.root(), g.pick("World"), g.key(VK_TAB), g.type("ab");
+    hold(VK_BACK);
+    CHECK_MSG(g.open(), "holding Backspace in the search closed the menu");
+    g.root(), g.pick("World"), g.key(VK_TAB), g.type("gravity");
+    hold(VK_F2);  // it asks for a hotkey, and F2 itself, still held, is not the answer
+    g.key(VK_ESCAPE);
+    CHECK_MSG(!g.toast("F2: "), g.toasts());
+}
+
+TEST("settings: a question asked by a hotkey is on screen") {
+    Game g(R"({"hotkeys":{"scene.clearall":"F12"}})");
+    g.key(VK_F12);
+    CHECK(g.open());
+    g.settle();
+    CHECK(g.shows("Yes, delete it"));
+}
+
 TEST("plugins: another plugin's page works in this menu") {
     Game g;
     g.go({"Settings", "plugins", "pretend plugin"});
@@ -522,11 +606,6 @@ TEST("plugins: another plugin's page works in this menu") {
 }
 
 // ---- Other hosts and other games -----------------------------------------------------------------------------------
-
-struct Configured {
-    explicit Configured(sim::Config c) { sim::config() = std::move(c); }
-    ~Configured() { sim::config() = {}; }
-};
 
 // Run with the stand-in that exports nothing but what the plugin imports.
 TEST("bare: a host with nothing but the oldest calls: no fault, and it is told") {

@@ -40,6 +40,7 @@ private:
 
 // A name that is safe as a Windows file name: no path parts, reserved names or characters. Empty when nothing is left.
 std::string safeFileName(std::string_view name);
+inline constexpr size_t kMaxFileName = 80;  // bytes, of what it gives
 
 std::string hex(uint64_t v, int digits);
 std::optional<uint64_t> parseHex(std::string_view s);

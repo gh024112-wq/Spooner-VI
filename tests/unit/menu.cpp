@@ -158,6 +158,17 @@ TEST("menu: confirm runs only on yes, and doubles are found") {
     CHECK(f.menu.duplicateIds().size() == 1);
 }
 
+TEST("menu: a question asked by a hotkey is seen") {
+    Fixture f;
+    int done = 0;
+    f.player->action("player.clear", "Clear", [&] { f.menu.confirm("Delete?", "Yes", [&] { done++; }); });
+    f.menu.setRoot(f.root);
+    f.menu.setOpen(false);
+    CHECK(f.menu.runById("player.clear") && f.menu.isOpen() && f.menu.page().title == "Delete?");
+    f.go(1), f.menu.nav(Nav::Select);
+    CHECK(done == 1 && f.menu.depth() == 1);
+}
+
 namespace {
 // Counts what is drawn, and checks that every number is one.
 struct Counting : Canvas {

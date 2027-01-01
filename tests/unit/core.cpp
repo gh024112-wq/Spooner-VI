@@ -109,6 +109,33 @@ TEST("store: saves, renames, deletes into a folder, never half a file") {
     CHECK(writeFile(s.folder() + L"\\x.json.new", "{", e) && s.list().size() == 1);
 }
 
+TEST("store: a long name that is taken gets a number too") {
+    const Store s(g_temp + L"\\long");
+    std::string e, accents;
+    const Json j = Json::object().set("x", 1);
+    for (int i = 0; i < 60; i++) accents += "\xE1\xBA\xA3";  // three bytes each
+    for (const std::string& name : {std::string(200, 'a'), std::string(79, 'b'), std::string(77, 'c') + " d", accents}) {
+        std::set<std::string> given;
+        for (int i = 0; i < 12; i++) {  // past 9, where the number gets longer
+            const std::string n = s.freeName(name);
+            CHECK_MSG(n.size() <= 80 && safeFileName(n) == n && !s.has(n) && given.insert(n).second, n);
+            CHECK(s.save(n, j, e));
+        }
+    }
+    CHECK(s.list().size() == 48);
+}
+
+TEST("store: a file from someone else is found by the name it has") {
+    const Store s(g_temp + L"\\foreign");
+    std::string e;
+    const std::string name(120, 'x');
+    CHECK(makeFolder(s.folder()) && writeFile(s.folder() + L"\\" + widen(name) + L".json", "{\"x\":5}", e));
+    CHECK(s.list().size() == 1 && s.list()[0] == name && s.has(name));
+    Json back;
+    CHECK_MSG(s.load(name, back, e) && back["x"].integer() == 5, e);
+    CHECK_MSG(s.rename(name, "Short", e) && s.has("Short") && !s.has(name), e);
+}
+
 static Placed thing(int id, Kind k, Vec3 pos) {
     Placed p;
     p.id = id, p.kind = k, p.name = "banshee", p.model = modelKey("banshee"), p.pos = pos;
@@ -163,6 +190,7 @@ TEST("scene: bad files are refused with a reason") {
     refuses("\"id\":2", "\"id\":1", "used twice");
     refuses("\"position\":[1,2,3]", "\"position\":[1,2]", "three numbers");
     refuses("\"position\":[1,2,3]", "\"position\":[1,2,1e30]", "out of range");
+    refuses("\"heading\":0", "\"heading\":1e300", "out of range");
     refuses("\"kind\":\"vehicle\"", "\"kind\":\"boat\"", "kind");
     refuses("\"model\":\"0x4892BE1F9E76DE37\"", "\"model\":\"0x0\"", "model is 0");
     refuses("\"model\":\"0x4892BE1F9E76DE37\"", "\"model\":5", "hex key");

@@ -284,7 +284,9 @@ bool fromJson(const Json& j, Scene& out, std::string& error) {
     if (version > kSceneVersion) return error = format("made by a newer SPOONER-VI (scene version %d)", version), false;
     out.name = readText(j["name"], 80);
     if (!readVec(j["origin"], "origin", kWorldLimit, out.origin, error)) return false;
-    out.heading = wrapDeg(j["heading"].real());
+    const float heading = j["heading"].real();
+    if (!std::isfinite(heading)) return error = "heading is out of range", false;
+    out.heading = wrapDeg(heading);
     if (!j["things"].isArray()) return error = "things is not a list", false;
     if (j["things"].items().size() > kMaxThings) return error = format("more than %zu things", kMaxThings), false;
     if (j.has("world")) {

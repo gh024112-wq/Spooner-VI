@@ -67,7 +67,15 @@ bool makeFolder(const std::wstring& path) {
            (CreateDirectoryW(path.c_str(), nullptr) || GetLastError() == ERROR_ALREADY_EXISTS);
 }
 
-std::wstring Store::path(const std::string& name) const { return folder_ + L"\\" + widen(safeFileName(name)) + L".json"; }
+std::wstring Store::path(const std::string& name) const {
+    const std::string safe = safeFileName(name);
+    // A file from someone else can have a longer name than the ones given here: then it is that file.
+    if (!safe.empty() && safe.size() < name.size() && name.find_first_of("<>:\"/\\|?*") == std::string::npos) {
+        const std::wstring as = folder_ + L"\\" + widen(name) + L".json";
+        if (GetFileAttributesW(as.c_str()) != INVALID_FILE_ATTRIBUTES) return as;
+    }
+    return folder_ + L"\\" + widen(safe) + L".json";
+}
 
 std::vector<std::string> Store::list() const {
     std::vector<std::string> out;
@@ -121,8 +129,11 @@ std::string Store::freeName(const std::string& name) const {
     std::string base = safeFileName(name);
     if (base.empty()) base = "Untitled";
     if (!has(base)) return base;
-    for (int i = 2;; i++)
-        if (const std::string n = format("%s %d", base.c_str(), i); !has(n)) return n;
+    for (int i = 2;; i++) {
+        // The name makes room for the number: cut off the end, it would give the same taken name for ever.
+        const std::string number = format(" %d", i), n = trim(cutUtf8(base, kMaxFileName - number.size())) + number;
+        if (!has(n)) return n;
+    }
 }
 
 }  // namespace sv

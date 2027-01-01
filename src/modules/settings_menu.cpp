@@ -149,6 +149,7 @@ class SettingsMenu : public Module {
         page.action("settings.reset", "Put the settings back", [&app] {
             app.sure("Put every setting and key back? Hotkeys and stars stay", "Yes, put them back", [&app] {
                 Settings fresh;
+                App::pickKeys(fresh);
                 fresh.hotkeys = app.settings.hotkeys, fresh.favourites = app.settings.favourites;
                 app.settings = fresh;
                 app.saveSettings();

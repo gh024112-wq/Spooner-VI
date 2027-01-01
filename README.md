@@ -29,13 +29,13 @@ Tab searches every option, object, vehicle and ped at once. F2 gives any option 
 
 ## Install
 
-You need your own copy of the game already running on your PC, and one of these:
+You need your own copy of the game already running on your PC, the zip from the [releases](https://github.com/gh024112-wq/Spooner-VI/releases), and one of these:
 
 | You have | Copy what is in the zip's `mods` folder to |
 |---|---|
 | [ViceHook](https://github.com/0x000NULL/vicehook/releases) 0.34.0 or newer | the folder with `ViceHook.dll` in it |
 | [VISE](https://github.com/letilav0/VISE/releases) | its `plugins` folder |
-| [Keystone](https://github.com/dazacode/keystone) with VISE | nothing: use the `-keystone` zip in its `mods` folder |
+| [Keystone](https://github.com/dazacode/keystone) with VISE | nothing: [build](docs/BUILDING.md) the `-keystone` zip and unpack it in its `mods` folder |
 
 Start the story and press **F3** (**F11** in VIctory). The folders for each runtime, and what to do when nothing opens: [docs/INSTALL.md](docs/INSTALL.md).
 

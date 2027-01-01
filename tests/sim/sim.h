@@ -66,7 +66,7 @@ struct State {
     unsigned tick = 0;
     Vector3 camera;                         // the camera's rotation
     float ground = 0;
-    bool attachInDegrees = false, refuseSpawns = false, waypoint = false, jumping = false, shooting = false;
+    bool attachInDegrees = false, refuseSpawns = false, refuseAttach = false, waypoint = false, jumping = false, shooting = false;
     Vector3 waypointAt;
     Entity aimed;
     int hour = 12, minute = 0, wanted = 0, maxWanted = 5;

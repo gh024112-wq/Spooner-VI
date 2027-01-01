@@ -61,6 +61,7 @@ struct App {
 
     void notify(const std::string& s) { game::notify(s); }
     void saveSettings();
+    static void pickKeys(Settings& s);  // gives the default S the keys this runtime leaves alone
     // A question first when Settings > Ask before deleting is on.
     void sure(const std::string& question, const std::string& yes, std::function<void()> then);
 
@@ -101,6 +102,7 @@ private:
     int owner_ = 0;
     bool rebuild_ = false;
     int held_ = 0;
+    bool heldTyping_ = false;  // held_ was pressed while typing
     double repeatAt_ = 0, last_ = 0;
     std::unordered_map<uint64_t, std::string_view> names_;
 };

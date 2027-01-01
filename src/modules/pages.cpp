@@ -277,10 +277,11 @@ void duplicate(App& app, const std::vector<int>& ids, const Vec3& offset) {
             d.attachedTo = 0;
         }
     spawnThings(app, copies, copies.size() == 1 ? "a copy" : "copies", [&app, outside, copies](const std::vector<int>& made) {
+        const std::vector<size_t> order = spawnOrder(copies);  // MADE is in this order, not in that of COPIES
         if (made.size() == copies.size() && !outside.empty())
-            for (size_t i = 0; i < copies.size(); i++)
+            for (size_t i = 0; i < made.size(); i++)
                 for (const auto& [parent, d] : outside)
-                    if (d.id == copies[i].id)
+                    if (d.id == copies[order[i]].id)
                         if (Thing* t = app.things.find(made[i])) {
                             t->d.offset = d.offset + Vec3{0.25f, 0, 0}, t->d.offsetRot = d.offsetRot, t->d.bone = d.bone;
                             std::string error;
@@ -496,6 +497,7 @@ PageRef App::thingPage(int id) {
             Thing* t = things.find(id);
             if (!t) return;
             const Placed d = things.snapshot(*t);
+            if (d.kind == Kind::Ped && (!d.ped.outfit.model || d.ped.outfit.pieces.empty())) return notify("Its clothes can't be read");
             Store& store = d.kind == Kind::Vehicle ? savedVehicles : d.kind == Kind::Ped ? savedOutfits : savedObjects;
             std::string error;
             Json j;
